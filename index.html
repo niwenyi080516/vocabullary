@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#145b72">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>背单词</title>
@@ -42,9 +42,7 @@ body{
   min-height:100vh;color:var(--ink);background:var(--bg);
   font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(820px 460px at 8% -10%,rgba(37,99,235,.14),transparent 62%),
-                   radial-gradient(700px 420px at 104% -6%,rgba(13,148,136,.13),transparent 60%);
-  background-attachment:fixed;
+
 }
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -52,41 +50,9 @@ h1,h2,h3,p{margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 
-/* ===== 顶栏 ===== */
-.topbar{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 18px;max-width:760px;margin:0 auto;
-  background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);
-  backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);
-}
-.brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.2px}
-.logo{
-  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:15px;font-weight:800;
-  box-shadow:0 6px 16px rgba(37,99,235,.35);
-}
-.topright{display:flex;align-items:center;gap:8px}
-.decksel{
-  appearance:none;border:1px solid var(--line2);background:var(--card);color:var(--ink);
-  padding:8px 30px 8px 12px;border-radius:11px;font-size:13.5px;font-weight:600;max-width:200px;
-  background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
-  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
-}
-.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:var(--card);font-size:16px;display:grid;place-items:center}
 
-/* ===== 首页 ===== */
-.hero{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line);margin-top:6px}
-.hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.eyebrow{font-size:12.5px;color:var(--sub);letter-spacing:.4px;margin-bottom:8px;font-weight:600}
-.h-title{font-size:22px;font-weight:750;line-height:1.35}
-.h-title b{color:var(--accent);font-size:27px;font-variant-numeric:tabular-nums}
 .sub{color:var(--sub);font-size:13.5px;margin-top:7px;line-height:1.6}
-.ring-wrap{position:relative;width:78px;height:78px;flex:none}
-.ring{width:78px;height:78px;display:block}
-.ring .rg{fill:none;stroke:var(--line);stroke-width:7}
-.ring .rf{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .5s ease}
-.ring-txt{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:750;color:var(--accent)}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:650;transition:transform .12s ease,opacity .15s,background .15s}
 .btn:active{transform:scale(.985)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.30)}
@@ -96,25 +62,7 @@ h1,h2,h3,p{margin:0}
 .btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .btn.big{width:100%;height:54px;font-size:16px;margin-top:20px}
 .btn.wide{width:100%;height:50px;margin-top:16px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
-.tile span{display:block;font-size:12px;color:var(--sub);margin-bottom:5px}
-.tile b{font-size:21px;font-variant-numeric:tabular-nums}
-.tile i{font-style:normal;font-size:11px;color:var(--sub);margin-left:2px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.home-foot{text-align:center;margin-top:22px;padding-bottom:24px}
-.home-foot .link{font-size:13px;color:var(--sub)}
-.more-head{display:flex;align-items:center;justify-content:space-between;padding:14px 4px 6px}
-.more-head .link{color:#fff;opacity:.92;font-size:14px}
-.more-deck{
-  font-size:12.5px;color:#fff;background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:99px;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-}
-.sec-title{font-size:12px;color:rgba(255,255,255,.72);margin:20px 4px 8px;letter-spacing:.6px}
-.act.wide{grid-column:1 / -1;flex-direction:row;gap:8px;justify-content:center;padding:16px 10px}
-.act.wide em{font-size:18px}
-.fc-empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 0 18px}
+
 body{overflow-x:hidden}
 #main{will-change:transform}
 @keyframes slideInL{from{transform:translateX(-26%);opacity:.35}to{transform:none;opacity:1}}
@@ -122,57 +70,14 @@ body{overflow-x:hidden}
 #main.slide-l{animation:slideInL .3s cubic-bezier(.22,.61,.36,1)}
 #main.slide-r{animation:slideInR .3s cubic-bezier(.22,.61,.36,1)}
 
-/* ===== 沉浸式首页 ===== */
-body.immersive .topbar{display:none}
-body.immersive{
-  background:
-    radial-gradient(120% 70% at 15% 8%, #8fbfb4 0%, rgba(143,191,180,0) 60%),
-    radial-gradient(110% 60% at 85% 18%, #a8c6d2 0%, rgba(168,198,210,0) 55%),
-    radial-gradient(120% 80% at 25% 62%, #357a58 0%, rgba(53,122,88,0) 62%),
-    radial-gradient(130% 90% at 75% 92%, #17472f 0%, rgba(23,71,47,0) 65%),
-    linear-gradient(180deg, #a6c9c2 0%, #5d9679 42%, #1d4f37 100%);
-  background-attachment: fixed;
-}
-body.immersive::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay; opacity:.45;
-}
-.ih{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 22px 100px;color:#fff}
-.ih-top{display:flex;justify-content:space-between;align-items:center}
-.ih-avatar{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d4f37;display:grid;place-items:center;font-size:18px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ih-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,10.5vw,52px);font-weight:600;text-align:center;margin:auto 0 8px;letter-spacing:.5px;text-shadow:0 2px 26px rgba(0,0,0,.28);cursor:pointer;color:#fff;background:none;border:0;width:100%}
-.ih-sub{text-align:center;font-size:13px;color:rgba(255,255,255,.78);margin-bottom:auto}
-.ih-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
-.ih-card{background:rgba(255,255,255,.17);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:18px 16px;text-align:left;color:#fff;transition:transform .12s}
-.ih-card:active{transform:scale(.97)}
-.ih-card b{display:block;font-size:17px;font-weight:650;margin-bottom:12px}
-.ih-card span{font-size:34px;font-family:Georgia,serif;color:#f2f6c4;line-height:1}
-.ih-card em{font-style:normal;font-size:28px;color:#bff5c8;line-height:1}
-.ih-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-around;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.3) 65%)}
-.ih-nav button{background:none;border:0;color:rgba(255,255,255,.72);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 16px;border-radius:12px}
-.ih-nav button i{font-style:normal;font-size:20px;line-height:1}
-.ih-nav button.on{color:#fff}
-.ih-full{position:relative;z-index:1;padding:0 0 90px}
-.ih-full .wrap{padding-top:14px}
+
 .deck-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .deck-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
 .deck-item.on{border-color:var(--accent);background:var(--soft)}
 .deck-item em{font-style:normal;font-size:20px}
 .deck-item b{flex:1;font-size:14.5px}
 .deck-item span{font-size:12px;color:var(--sub)}
-.act{
-  position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;
-  display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);
-  box-shadow:var(--shadow-sm);transition:border-color .15s,transform .12s;
-}
-.act:hover{border-color:var(--accent)}
-.act:active{transform:scale(.98)}
-.act em{font-style:normal;font-size:19px;line-height:1}
-.act i{
-  position:absolute;top:8px;right:10px;font-style:normal;font-size:10.5px;font-weight:800;
-  background:var(--bad);color:#fff;border-radius:99px;padding:1px 6px;
-}
+
 .empty{padding:26px 4px;text-align:center}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-top:10px;box-shadow:var(--shadow-sm)}
 .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -213,8 +118,8 @@ body.immersive::before{
 .hint{color:var(--sub);font-size:13px;margin-top:26px;animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
 .fm{margin-top:8px;animation:fadeUp .22s ease both;width:100%}
-.pos{font-size:16.5px;font-weight:500;color:var(--ink2);padding:0 4px;line-height:1.7;max-width:540px}
-.ex{color:var(--sub);font-size:14px;line-height:1.65;margin-top:14px;padding:0 4px;font-style:italic;max-width:540px}
+.pos{margin-inline:auto;font-size:17px;font-weight:500;color:var(--ink2);padding:0 4px;line-height:1.7;max-width:540px}
+.ex{margin-inline:auto;color:var(--sub);font-size:16px;line-height:1.65;margin-top:14px;padding:0 4px;font-style:italic;max-width:540px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .card-tools{display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap}
 .tool{
@@ -410,22 +315,251 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 .rm-row{display:flex;align-items:center;gap:8px}
 .rm-badge{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .rm-badge.off{background:var(--bad-soft);color:var(--bad)}
+/* 山湖书页 */
+:root{
+  --ink:#142f43;--ink2:#284554;--sub:#536876;--bg:#f7f9f7;--bg2:#eef3f1;
+  --line:#dce5e4;--line2:#c7d5d6;--accent:#145b72;--accent2:#207a72;
+  --accent-soft:#e1efee;--soft:var(--accent-soft);--solid:#145b72;--sky:#e0f1ee;
+  --shadow:0 10px 30px #1638430a,0 2px 4px #16384306;--shadow-sm:0 2px 4px #16384306;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#101d25;--bg2:#243944;--card:#192a34;--ink:#f1f6f4;--ink2:#dae8e9;--sub:#afc3ca;
+    --line:#304752;--line2:#48606c;--accent:#89d7cf;--accent2:#8dd1e1;--accent-soft:#25444a;
+    --sky:#1b3844;--solid:#19677b;--shadow:0 6px 26px #05161e40;
+  }
+  .lake{filter:brightness(.76) saturate(.84)}
+  .brand svg{background:#e0f1ee;border-radius:8px;padding:4px}
+}
+body{font-variant-numeric:tabular-nums;line-height:1.5}
+button,a,input,select,textarea{touch-action:manipulation}
+button{padding:0}
+button:disabled{cursor:default;opacity:.55}
+.skip{position:absolute;top:-80px;background:var(--card);padding:10px;color:var(--ink);z-index:100}
+.skip:focus{top:6px}
+.ico{height:21px;width:21px;flex:none;vertical-align:middle}
+#main:focus,.sheet:focus{outline:none}
+.topbar{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.mast,.desk{width:min(1060px,92%);margin:auto}
+.mast,.brand,.topright,#sections,#sections button,.headline,.streak,.switch,.caption,.caption button,.entry,.summary,.hint{display:flex;align-items:center}
+.mast{min-height:76px;justify-content:space-between}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px;gap:10px;min-height:44px}
+#sections{gap:34px}
+#sections button{font-size:15px;font-weight:600;color:var(--sub);gap:9px;min-height:76px;position:relative;padding:0 6px}
+#sections [aria-current],#sections button:hover,.caption button:hover,.streak:hover,.switch:hover,.summary:hover{color:var(--accent)}
+#sections [aria-current]::after{content:"";position:absolute;bottom:0;left:4px;right:4px;height:3px;background:var(--accent2);border-radius:4px}
+.topright{gap:10px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink2)}
+#acctBtn,.iconbtn:hover{background:var(--accent-soft);color:var(--accent)}
+.desk{padding:36px 0 64px}
+.headline{gap:18px;margin-bottom:22px}
+h1{font-size:30px;line-height:1.3;letter-spacing:.02em}
+.headline span,.streak,.caption button,.summary,.switch{font-size:14px;color:var(--sub);font-weight:500}
+.streak{margin-left:auto;gap:7px;min-height:44px}
+.streak .ico:first-child{color:var(--accent)}
+.streak.days .ico{fill:#f88736;color:#f88736}
+.landscape{isolation:isolate;position:relative;overflow:hidden;background:var(--sky);border-radius:23px}
+.lake{position:absolute;right:-1px;bottom:-1px;height:100%;width:auto;z-index:-1}
+.book-info{padding:30px 0 40px 46px;width:350px}
+.switch{gap:7px;color:var(--ink2);min-height:44px}
+.switch .ico,.caption .ico{width:17px;height:17px}
+.book-info h2{font-size:36px;font-weight:750;letter-spacing:.02em;margin:2px 0 17px}
+.book-info em{font:italic 23px Georgia,serif;color:var(--accent);margin-left:6px;letter-spacing:0}
+.volume{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin-bottom:9px}
+.volume b{font-size:16px}
+.pbar{height:6px}
+.book-info .pbar{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.pbar i,.bar:not(.zero),.mini-bar i,.fc .b:not(.zero){background:var(--accent2)}
+.btn.primary,.btn.accent,.chip.on{background:var(--solid);color:white;border-color:var(--solid);box-shadow:none}
+.btn.primary:hover,.btn.accent:hover{background:#10495e}
+.btn.begin{margin-top:30px;font-size:17px;gap:36px;border-radius:12px;padding:0 25px;min-height:54px;box-shadow:0 4px 10px #145b721a}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:27px}
+.columns section{min-width:0}
+.caption{justify-content:space-between;min-height:44px;margin-bottom:10px}
+.caption h2{font-size:20px}
+.caption button,.summary{gap:7px;min-height:44px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow-sm)}
+.entry{position:relative;text-align:left;gap:14px;min-height:76px;padding:12px 21px;width:100%;border-radius:16px}
+.entry+.entry:before{content:"";position:absolute;top:0;left:75px;right:20px;height:1px;background:var(--line)}
+.entry:hover,.deck-item:hover{background:var(--bg2)}
+.entry b{font-size:16px;font-weight:600}
+.glyph{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.glyph.quiz{background:var(--warn-soft);color:var(--warn)}
+.glyph.flag{background:var(--bad-soft);color:var(--bad)}
+.glyph.repeat,.glyph.check{background:var(--ok-soft);color:var(--ok)}
+.count{margin-left:auto;color:var(--sub);font-size:14px}
+.count strong{font-size:20px;color:var(--ink);margin-right:6px}
+.entry>.ico,.summary .ico{width:17px;color:var(--sub)}
+.summary{margin:11px auto 0;width:100%;padding:0 16px 0 21px;gap:14px}
+.summary .pbar{height:5px}
+[data-page=more] .columns{margin-top:0}
+.panel{margin-top:18px;padding:20px}
+.panel-h b{font-size:16px}
+.fc{height:96px}
+.fc .l,.fc .n,.fc-note,.bar-d,.bar-v,.panel-h span{font-size:13px}
+.wrap{max-width:840px;padding-top:14px;overflow-wrap:anywhere}
+.study-bar h1{font-size:21px;white-space:nowrap}
+.study-bar .link,.chip,.danger,.tool,.wrow .x{min-height:44px}
+.wrow .x{min-width:44px}
+.wrow{content-visibility:auto;contain-intrinsic-size:auto 74px}
+.wrow span{min-width:0}
+.deck-item b,.deck-item span,.count{overflow-wrap:anywhere}
+.book-info .pbar i:not([style="width:0%"]){min-width:3px}
+.book-info em{white-space:nowrap}
+.opt:disabled{opacity:1}
+.opt.right::before{content:"✓ ";font-weight:bold}
+.opt.wrong::before{content:"× ";font-weight:bold}
+[data-page=study] .toast{bottom:auto;top:calc(8px + env(safe-area-inset-top));width:max-content;padding:6px 12px}
+.toast .undo{min-height:36px}
+#main:focus-visible,.sheet:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.read-text .tk{min-height:44px}
+@media(max-width:760px){
+  .rate{position:sticky;bottom:0;z-index:1;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+  .qfb .btn{margin-top:12px}
+}
+@media(max-width:360px){
+  .book-info h2{font-size:22px}
+  .book-info em{font-size:15px}
+}
+.read-card,.flash,.card.section{padding:clamp(20px,4vw,36px);border-radius:20px}
+.flash{min-height:350px;cursor:default;user-select:text}
+.flash:has(.hint:not([hidden])){cursor:pointer}
+.fw,.q-word{letter-spacing:-.025em;max-width:100%}
+.hint{min-height:46px;padding:0 20px;gap:6px;background:var(--accent-soft);color:var(--accent);border-radius:12px;font-size:15px;font-weight:600;animation:none}
+.spk,.spk.xs{width:44px;height:44px;display:inline-grid;vertical-align:middle;color:var(--accent);background:var(--accent-soft);border:0}
+.spk.xs{margin-left:8px}
+.tool{gap:5px}
+.kbd-hint,.read-note,.read-src,.tiny,.field .sub,.wrow span{font-size:13px}
+.emoji{color:var(--accent)}
+.emoji .ico{width:48px;height:48px}
+.stat-grid{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:12px;gap:0}
+.stat{border:none;box-shadow:none;text-align:center}
+.read-text{font-size:clamp(23px,4vw,32px);line-height:1.65;margin:24px 0}
+.read-text .tk{max-width:100%;overflow-wrap:anywhere}
+.read-levels{flex-wrap:wrap;padding:4px 2px 16px}
+.chip{border-radius:10px}
+.modal-open{overflow:hidden}
+.sheet{overscroll-behavior:contain;overflow-wrap:anywhere;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:20px}
+.sheet .dismiss{float:right;margin:-7px -7px 0 8px;font-size:24px}
+.read-levels .chip i{opacity:1}
+@media(max-width:460px){
+  [data-page=read] .read-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-page=read] .read-levels .chip{padding:0 2px;justify-content:center;gap:3px;font-size:12px}
+  [data-page=read] .read-levels .chip i{font-size:10px}
+}
+.sheet input,.sheet textarea,.lrn-search{font-size:16px}
+.field button{flex:none}
+.deck-item em{color:var(--accent)}
+@media(min-width:700px){
+  .read-tools,.stat-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:1110px){
+  .lake{width:66%;height:auto}
+  .book-info{width:36%;padding:24px 0 32px 4%}
+  .book-info h2{font-size:clamp(24px,3.3vw,29px)}
+  .book-info em{font-size:19px}
+  .columns{gap:3%}
+  .entry{padding:10px 14px;gap:10px}
+  #sections{gap:18px}
+}
+@media(max-width:760px){
+  .mast{min-height:60px}
+  .brand{font-size:18px;gap:7px}
+  .brand svg{width:30px;height:30px}
+  .topright{gap:4px}
+  #sections{position:fixed;bottom:0;inset-inline:0;gap:0;z-index:10;border-top:1px solid var(--line);background:var(--card);padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+  #sections button{flex:1;min-height:56px;flex-direction:column;justify-content:center;font-size:12px;gap:3px}
+  #sections [aria-current]::after{display:none}
+  #sections [aria-current] .ico{stroke-width:2.5}
+  #sections [aria-current]{background:var(--accent-soft);margin:0 4px;border-radius:12px}
+  html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  #main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  [data-page=study] #main,[data-page=quiz] #main{padding-bottom:env(safe-area-inset-bottom)}
+  .toast{bottom:calc(82px + env(safe-area-inset-bottom));width:max-content}
+  .desk{padding:17px 0}
+  .headline{margin-bottom:12px;gap:8px}
+  h1{font-size:23px}
+  .headline span{font-size:12px}
+  .streak{font-size:12px;gap:4px}
+  .columns{display:block;margin-top:18px}
+  .columns section+section{margin-top:12px}
+  .caption{margin-bottom:5px}
+  .caption h2{font-size:18px}
+  .caption button,.summary,.count{font-size:13px}
+  .entry{min-height:64px}
+  .entry b{font-size:15px}
+  .entry+.entry:before{left:64px}
+  .summary{margin-top:4px;padding-inline:12px}
+  .book-info{width:44%}
+  .lake{width:58%}
+  .book-info h2{font-size:24px}
+  .btn.begin{gap:18px;min-height:48px;font-size:16px}
+  .pad{padding:4px 4% 18px}
+  .study-bar{padding:6px 0 12px;gap:9px}
+  .study-bar h1{font-size:18px}
+  .flash{min-height:280px}
+  .card-tools,.rate,.read-nav,.read-tools{gap:6px}
+  .card-tools .tool{font-size:12px;padding:6px}
+  .rate-btn{padding-inline:3px;font-size:14px}
+  .rate-btn kbd,.kbd-hint{display:none}
+  .read-nav .btn{font-size:13px}
+  .read-levels{gap:6px}
+  .chip{padding-inline:10px}
+  .read-text{margin:14px 0}
+  .field{flex-wrap:wrap;gap:8px}
+  .sheet-actions{flex-wrap:wrap}
+  .sheet-actions .btn{min-width:78px}
+}
+@media(max-width:560px){
+  .headline{display:grid;grid-template-columns:1fr auto;gap:2px}
+  .headline span{grid-row:2}
+  .streak{grid-column:2;grid-row:1/3}
+  .landscape{border-radius:18px}
+  .book-info{width:60%;padding:12px 0 90px 20px}
+  .book-info h2{font-size:24px;margin:0 0 12px}
+  .book-info em{font-size:17px;margin-left:1px}
+  .volume{font-size:12px}
+  .volume b{font-size:13px}
+  .switch{font-size:13px}
+  .lake{width:94%;right:-12%;max-width:390px}
+  .btn.begin{margin-top:20px;padding:0 17px}
+  .sheet{padding-inline:16px}
+}
+@media(max-width:380px){
+  .book-info{width:68%;padding-left:16px;padding-bottom:101px}
+  .entry{gap:7px;padding-inline:10px}
+  .glyph{width:34px;height:36px}
+  .count{font-size:12px}
+  .card-tools .tool{padding:4px}
+  .card-tools .ico{display:none}
+  .sheet .presets{gap:5px}
+}
+
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">跳到主要内容</a>
 <header class="topbar">
-  <div class="brand"><span class="logo">词</span><span>背单词</span></div>
-  <div class="topright">
-    <select id="deckSel" class="decksel" aria-label="词书"></select>
-    <button class="iconbtn" id="acctBtn" data-act="account" aria-label="账号">👤</button>
-    <button class="iconbtn" data-act="settings" aria-label="设置">⚙</button>
+  <div class="mast">
+    <button class="brand" data-act="home" aria-label="背单词首页">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path fill="#22827d" d="M2 10l16 6v20L2 29z"/><path fill="#145b72" d="M21 16l16-6v19l-16 7z"/>
+        <path fill="#e36336" d="M7 5l28-4-16 12z"/>
+      </svg>背单词
+    </button>
+    <nav id="sections" aria-label="主导航"></nav>
+    <div class="topright">
+
+      <button class="iconbtn" data-act="settings" aria-label="设置" title="设置"></button>
+      <button class="iconbtn" id="acctBtn" data-act="account" aria-label="账号"></button>
+    </div>
   </div>
 </header>
-
-<main id="main"></main>
-<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast" hidden></div>
+<main id="main" tabindex="-1"></main>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 (function(){
@@ -11693,13 +11827,13 @@ const NEED_SOLID = 2, NEED_FUZZY = 3;
 const MAX_APPEAR = 6;
 
 const META = {
-  cet4:  { name:'四级词汇', icon:'📘', en:'CET-4' },
-  cet6:  { name:'六级词汇', icon:'📙', en:'CET-6' },
-  ky:    { name:'考研词汇', icon:'🎓', en:'考研' },
-  toefl: { name:'托福词汇', icon:'🌐', en:'TOEFL' },
-  ielts: { name:'雅思词汇', icon:'📗', en:'IELTS' },
-  custom:{ name:'我的词表', icon:'📥', en:'自定义' },
-  wrong: { name:'高频错词', icon:'⚠️', en:'错词库' }
+  cet4:  { name:'四级词汇', en:'CET-4' },
+  cet6:  { name:'六级词汇', en:'CET-6' },
+  ky:    { name:'考研词汇', en:'考研' },
+  toefl: { name:'托福词汇', en:'TOEFL' },
+  ielts: { name:'雅思词汇', en:'IELTS' },
+  custom:{ name:'我的词表', en:'自定义' },
+  wrong: { name:'高频错词', en:'错词库' }
 };
 const DECK_IDS = ['cet4','cet6','ky','toefl','ielts'];
 
@@ -11848,7 +11982,8 @@ function delKnown(i){
 function studyWords(){
   const list = words();
   if(!S.known.length) return list;
-  return list.filter(function(w){ return !knownHas(w.w); });
+  const known = new Set(S.known.map(w => w.w.toLowerCase()));
+  return list.filter(w => !known.has(w.w.toLowerCase()));
 }
 
 function todayLog(){
@@ -11879,13 +12014,17 @@ function pickVoice(){
 }
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text, rate, onEnd){
-  if(!text || !('speechSynthesis' in window)) return;
+  if(!text) return;
+  if(!('speechSynthesis' in window)){ toast('此浏览器不支持语音朗读'); return; }
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
     u.rate = rate || S.settings.ttsRate || 0.9;
     if(voice) u.voice = voice;
+    u.onerror = e => {
+      if(!['canceled','interrupted'].includes(e.error)) toast('朗读失败，请检查系统英语语音包');
+    };
     if(onEnd) u.onend = onEnd;
     speechSynthesis.speak(u);
   }catch(e){}
@@ -11895,6 +12034,7 @@ function speak(text, rate, onEnd){
 let toastTimer = 0;
 let UNDO = null, undoTimer = 0;
 function toast(msg){
+  clearTimeout(undoTimer);
   UNDO = null;
   const t = $('#toast');
   t.textContent = msg; t.hidden = false;
@@ -11907,6 +12047,7 @@ let CUR = 'home';
 let sess = null;
 let quiz = null;
 function show(v){
+  closeModal();
   const prev = CUR;
   if(v !== 'read') stopReadAudio();
   CUR = v;
@@ -11914,13 +12055,12 @@ function show(v){
   if(v !== 'quiz') quiz = null;
   window.scrollTo(0, 0);
   render();
+  if(prev !== CUR) $('#main').focus({preventScroll:true});
   if(prev === 'home' && v === 'more') slideIn('left');
   else if(prev === 'more' && v === 'home') slideIn('right');
 }
 function render(){
-  if(document.body && document.body.classList){
-    document.body.classList.toggle('immersive', CUR === 'home' || CUR === 'more');
-  }
+  pageState();
   if(CUR === 'home') renderHome();
   else if(CUR === 'more') renderMore();
   else if(CUR === 'study') renderCard();
@@ -11939,14 +12079,15 @@ function renderHome(){
   const now = Date.now();
   const tl = todayLog();
   const dt = deckToday(S.deck);
-  let learned = 0, mastered = 0, due = 0, fresh = 0;
+  const known = new Set(S.known.map(w => w.w.toLowerCase()));
+  let learned = 0, due = 0, fresh = 0, unfinished = 0;
   for(let i = 0; i < list.length; i++){
     const w = list[i];
     const r = S.progress[kkey(w.w)];
-    if(knownHas(w.w)){ learned++; mastered++; continue; }   // 标熟的词不再占学习和复习名额
+    if(known.has(w.w.toLowerCase())){ learned++; continue; }   // 标熟的词不再占学习和复习名额
     if(!r){ fresh++; continue; }
     learned++;
-    if(r.s >= MASTER) mastered++;
+    if(needsPractice(r)) unfinished++;
     if(r.due && r.due <= now && !tl.ids[kkey(w.w)]) due++;
   }
   const allowNew = Math.max(0, S.settings.dailyNew - dt.new);
@@ -11955,90 +12096,132 @@ function renderHome(){
   const doneToday = dt.new + dt.review;
   const total = doneToday + remain;
   const pct = total ? doneToday / total : 0;
-  const C = 2 * Math.PI * 30;
-  const d = new Date();
-
-  let hero;
-  if(!list.length){
-    hero = S.deck === 'wrong'
-      ? `<div class="hero"><div class="empty">
-          <div class="emoji">✅</div>
-          <h2 class="h-title" style="margin-top:12px">错词库是空的</h2>
-          <p class="sub">同一个词累计答错 ${WRONG_HIT} 次会自动进来,也可以在卡片上手动加入</p>
-          <button class="btn primary big" data-act="home">回内置词书背词</button>
-        </div></div>`
-      : `<div class="hero"><div class="empty">
-          <div class="emoji">📥</div>
-          <h2 class="h-title" style="margin-top:12px">这个词书还是空的</h2>
-          <p class="sub">导入你自己的词表,或者切到内置词书</p>
-          <button class="btn primary big" data-act="import">导入词表</button>
-        </div></div>`;
-  }else{
-    const heading = remain > 0
-      ? `今天还剩 <b>${remain}</b> 个词`
-      : `今天的任务完成啦`;
-    const subline = remain > 0
-      ? `复习 ${due} · 新词 ${newTake}`
-      : `今天已经学了 ${doneToday} 个词`;
-    hero = `<div class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="eyebrow">${d.getMonth()+1}月${d.getDate()}日 · ${esc(META[S.deck].name)}</div>
-          <h1 class="h-title">${heading}</h1>
-          <p class="sub">${subline} · <button class="link" data-act="settings" style="padding:0;font-size:13px;text-decoration:underline">改目标</button></p>
-        </div>
-        <div class="ring-wrap">
-          <svg class="ring" viewBox="0 0 72 72">
-            <circle class="rg" cx="36" cy="36" r="30"></circle>
-            <circle class="rf" cx="36" cy="36" r="30" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}"></circle>
-          </svg>
-          <span class="ring-txt">${Math.round(pct*100)}%</span>
-        </div>
-      </div>
-      ${remain > 0
-        ? `<button class="btn primary big" data-act="start">开始学习</button>`
-        : (learned > 0 ? `<button class="btn primary big" data-act="random">随机复习一组</button>` : '')}
-    </div>`;
-  }
-
-  if(!list.length){
-    $('#main').innerHTML = `<div class="ih">
-      <div class="ih-top"><button class="ih-avatar" data-act="account">👤</button></div>
-      <button class="ih-title" data-act="decks">${esc((META[S.deck] && (META[S.deck].en || META[S.deck].name)) || '')}</button>
-      <div class="ih-sub">这个词书是空的</div>
-      <div class="ih-cards">
-        <button class="ih-card" data-act="import"><b>Import</b><em>＋</em></button>
-        <button class="ih-card" data-act="decks"><b>词书</b><em>↻</em></button>
-      </div>
-    </div>` + navBar('home');
-    return;
-  }
-
-  const m = META[S.deck] || { name:'', en:'' };
-  $('#main').innerHTML = `<div class="ih">
-    <div class="ih-top">
-      <button class="ih-avatar" data-act="account" aria-label="账号">👤</button>
+  const date = new Date();
+  const deck = META[S.deck];
+  const hasReview = list.some(w => rec(w.w)?.s > 0 && !known.has(w.w.toLowerCase()));
+  const emptyCustom = !list.length && S.deck === 'custom';
+  const primary = remain || unfinished ? 'start' : emptyCustom ? 'import' : hasReview ? 'random' : 'decks';
+  const label = unfinished ? '继续练习' : remain ? (doneToday ? '继续学习' : '开始学习') :
+    emptyCustom ? '导入词表' : hasReview ? '随机复习' : '选择词书';
+  const progress = list.length ? learned / list.length * 100 : 0;
+  const percentLabel = progress > 0 && progress < .1 ? '&lt;0.1' : (progress < 100 ? Math.floor(progress * 10)/10 : 100);
+  $('#main').innerHTML = `<div class="desk">
+    <div class="headline">
+      <h1>今日学习</h1>
+      <span>${date.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})}</span>
+      <button class="streak days" data-act="stats">${icon('flame')}连续学习 ${S.streak.count} 天</button>
     </div>
-    <button class="ih-title" data-act="decks" title="切换词书">${esc(m.en || m.name)}</button>
-    <div class="ih-sub">${d.getMonth()+1}月${d.getDate()}日 · 今日已学 ${doneToday} · 已学 ${learned}</div>
-    <div class="ih-cards">
-      <button class="ih-card" data-act="startNew">
-        <b>Learn</b>${newTake > 0 ? `<span>${newTake}</span>` : '<em>✓</em>'}
-      </button>
-      <button class="ih-card" data-act="startReview">
-        <b>Review</b>${due > 0 ? `<span>${due}</span>` : '<em>✓</em>'}
-      </button>
+    <section class="landscape" aria-label="当前词书">
+      <svg class="lake" viewBox="0 0 780 320" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="fir" d="M0 0l-4-1 2-13-15 3 9-13-6 2 9-15-5 2 7-15-3 2 6-21 5 21-2-1 6 13-4-1 8 14-5-2 8 14-14-3 2 14z"/>
+    <g id="wood"><use href="#fir" transform="translate(0 3) scale(.55)"/><use href="#fir" x="13"/><use href="#fir" transform="translate(23 1) scale(.78)"/><use href="#fir" transform="translate(35 4) scale(.51)"/><use href="#fir" transform="translate(43 2) scale(.74)"/></g>
+    <path id="cloud" d="M0 0q9-6 31-6 16-17 36-9 26-32 53 0 18-6 32 7 35 3 44 8Z"/>
+  </defs>
+  <circle cx="523" cy="107" r="64" fill="#ffcc70"/>
+  <g fill="#fffef5"><use href="#cloud" x="561" y="78"/><use href="#cloud" transform="translate(190 131) scale(.69)"/><use href="#cloud" transform="translate(394 108) scale(.57)"/></g>
+  <path fill="#afd5d1" d="M115 246l78-44 36-10 43-29 15 6 34-14 30 16 81-38 39 9 56-12 44 9 41-19 38 12 130-48v166Z"/>
+  <path fill="#79b7b9" d="M146 250l175-62 21-1 56-29 36-9 49-25 11 1 21-12 29 24 38 15 22 18 57-25 119-58v179Z"/>
+  <path fill="#e2eddb" d="M395 177l88-53 11 1 21-12 29 24 38 15-30-4-36-19-20 18 5-11-29 21 5-13Z"/>
+  <path fill="#438e9d" d="M174 257l120-31 110-18 65-27 37-7 82-40 45-12 53-32 21 2 73-48v193Z"/>
+  <path fill="#296b80" d="M412 233l96-18 76-31 38-5 52-31 46-12 60-37v136Z"/>
+  <path fill="#adddda" d="M197 234h583v86H110Z"/>
+  <path fill="#75bdbc" d="M281 246l229-12h231l-176 16-17 6-160 13 119 3-72 10 60 1-103 37H46Z"/>
+  <path fill="#e8f1db" d="M351 239l236-3-31 6-80 3 14-3Zm117 16 42-4h88l-21 3Zm-101 38 62-5h48l-52 4Z"/>
+  <path fill="#347f81" d="M62 283l44-29 72-20 40-17 24-2 56-17 63 13 61 21 57 9-173 8-96 42Z"/>
+  <g fill="#347f81"><use href="#wood" transform="translate(264 210) scale(.42)"/><use href="#wood" transform="translate(285 207) scale(.64)"/><use href="#wood" transform="translate(308 211) scale(.48)"/><use href="#wood" transform="translate(332 214) scale(.4)"/><use href="#wood" transform="translate(357 219) scale(.31)"/></g>
+  <path fill="#195e69" d="M0 320l70-36 134-41 40-1 36 7 33 13 83 9-31 4-102 2-96 43Z"/>
+  <g fill="#195e69"><use href="#wood" transform="translate(180 264) scale(.54)"/><use href="#wood" transform="translate(204 259) scale(.89)"/><use href="#wood" transform="translate(243 259) scale(.6)"/><use href="#wood" transform="translate(270 262) scale(.41)"/></g>
+  <g transform="translate(551 266)">
+    <path fill="#fffdf1" d="M0-38v34h-21Z"/><path fill="#eb663f" d="M3-29L18-4H3Z"/><path fill="#13394e" d="M-24-1h45l-5 5h-35Z"/>
+    <path fill="#fffdec" d="M-32 8h61l-42 3 13 3h-22Z"/>
+  </g>
+  <path fill="#165263" d="M513 233l72-17 43-3 39-19 73-24 40-5v84Z"/>
+  <g fill="#165263"><use href="#wood" transform="translate(568 223) scale(.38)"/><use href="#wood" transform="translate(588 221) scale(.53)"/><use href="#wood" transform="translate(613 220) scale(.72)"/><use href="#wood" transform="translate(648 206) scale(.8)"/><use href="#wood" transform="translate(676 192) scale(1.12)"/></g>
+  <path fill="#11394e" d="M396 320l57-13 104-11 44-16 19-2 34-8 38-32 88-29v111Z"/>
+  <g fill="#11394e"><use href="#wood" transform="translate(585 292) scale(.71)"/><use href="#wood" transform="translate(622 285) scale(1.07)"/><use href="#wood" transform="translate(669 270) scale(1.57)"/><use href="#fir" transform="translate(744 268) scale(2.75)"/><use href="#fir" transform="translate(781 259) scale(2.1)"/></g>
+  <path d="M121 157C181 155 339 69 280 62c-52-6-8 114 126 6" stroke="#335d69" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 7"/>
+  <path fill="#ed633b" d="M364 47l105-20-56 71-5-36z"/><path fill="#ab3422" d="M408 62l61-35-48 43-8 28z"/><path fill="#ff9060" d="M416 70l53-43-19 57z"/>
+</svg>
+
+      <div class="book-info">
+        <button class="switch" data-act="decks">${icon('book')}切换词书${icon('down')}</button>
+        <h2>${esc(deck.name)} ${DECK_IDS.includes(S.deck) && S.deck !== 'ky' ? `<em>${deck.en}</em>` : ''}</h2>
+        ${list.length ? `<div class="volume"><span>已学 <b>${learned.toLocaleString('zh-CN')}</b> / ${list.length.toLocaleString('zh-CN')} 词</span><span>${percentLabel}%</span></div>
+          <div class="pbar"><i style="width:${progress}%"></i></div>` :
+          `<p>${emptyCustom ? '导入自己的单词，创建专属词表。' : '暂无错词，学习时可手动收录。'}</p>`}
+        <button class="btn primary begin" data-act="${primary}">${label}${icon('arrow')}</button>
+      </div>
+    </section>
+    <div class="columns">
+      <section>
+        <div class="caption"><h2>今日计划</h2><button data-act="settings">${icon('tune')}调整目标</button></div>
+        <div class="rows">
+          ${entry(newTake || unfinished ? 'startNew' : 'today','新词学习',newTake ? '待学' : unfinished ? '待巩固' : '暂无新词','book',newTake || unfinished)}
+          ${entry(due ? 'startReview' : hasReview ? 'random' : 'more','单词复习', due ? '待复习' : hasReview ? '随机复习' : '查看排期','repeat',due)}
+        </div>
+        <button class="summary" data-act="today">今日已学 ${doneToday} / ${total} 词<span class="pbar"><i style="width:${pct*100}%"></i></span>${icon('next')}</button>
+      </section>
+      <section>
+        <div class="caption"><h2>专项练习</h2></div>
+        <div class="rows">
+          ${entry('quiz','词汇测验',quizLabel(),'quiz')}
+          ${entry('wrong','错词巩固','已收录 ' + S.wrong.length + ' 词','flag')}
+          ${entry('read','听读训练','听原音，逐句跟读','read')}
+        </div>
+      </section>
     </div>
-  </div>` + navBar('home');
+  </div>`;
 }
 
-function navBar(active){
-  return '<nav class="ih-nav">' +
-    '<button data-act="home"' + (active === 'home' ? ' class="on"' : '') + '><i>🎓</i>学习</button>' +
-    '<button data-act="more"' + (active === 'more' ? ' class="on"' : '') + '><i>🗂</i>功能</button>' +
-    '<button data-act="settings"><i>⚙</i>设置</button>' +
-  '</nav>';
+const paths = {
+  home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  more:'M4 4v16M8 4v16M12 4v16M16 5l5 14',
+  stats:'M4 20v-6h3v6zM11 20V9h3v11zM18 20V4h3v16z',
+  account:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+  settings:'M9 4l1-2h4l1 2 3 2 2 .3 2 3.5-1.5 2.2v2l1 2-2 3-2-.2-3 1.7L14 22h-4l-1-2-3-1.6-2 .1-2-3.5 1.5-2v-2L2 9l2-3.5L6 6zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  flame:'M10 3q7 3 6 9 2-1 2-4 8 12-6 14Q1 21 5 11q0 3 3 3 5-6 2-11Z',
+  down:'m6 9 6 6 6-6',next:'m9 6 6 6-6 6',arrow:'M3 12h17m-7-7 7 7-7 7',
+  tune:'M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  repeat:'M20 10A8 8 0 0 0 6 7L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6',
+  quiz:'M14 4H4v16h16V10M9 12l10-10 3 3-10 10-4 1Z',
+  read:'M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z',
+  flag:'M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0',
+  import:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  check:'m4 12 5 6L20 6',play:'M6 4v16l13-8Z',
+  sound:'M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q6 7 0 14',
+  mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8',
+  slow:'M2 18a10 10 0 1 1 20 0H2ZM12 15l-4-5',
+};
+function icon(name){
+  return `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 }
+function entry(act,title,note,symbol,count){
+  return `<button class="entry" data-act="${act}">
+    <span class="glyph ${symbol}">${icon(symbol)}</span><b>${title}</b>
+    <span class="count">${count ? `<strong>${count}</strong>` : ''}${note}</span>${icon('next')}
+  </button>`;
+}
+function pageState(){
+  const labels = {home:'今日学习',more:'我的词库',stats:'学习统计',read:'听读训练',today:'今日单词',learned:'已学单词',known:'已标熟',wrong:'高频错词',study:'单词学习',quiz:'词汇测验',done:'本轮完成'};
+  const tab = ['today','learned','known','wrong'].includes(CUR) ? 'more' : CUR;
+  document.body.dataset.page = CUR;
+  document.title = labels[CUR] + ' · 背单词';
+  const nav = $('#sections');
+  nav.hidden = ['study','quiz'].includes(CUR);
+  nav.querySelectorAll('button').forEach(btn => {
+    if(btn.dataset.act === tab) btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+function setupHeader(){
+  $('#sections').innerHTML = [['home','学习'],['more','词库'],['read','听读'],['stats','统计']].map(
+    ([act,title]) => `<button data-act="${act}">${icon(act)}${title}</button>`
+  ).join('');
+  $('.topright [data-act=settings]').innerHTML = icon('settings');
+}
+
 
 function modalDecks(){
   const ids = DECK_IDS.concat(['custom', 'wrong']);
@@ -12046,7 +12229,7 @@ function modalDecks(){
     if(!META[id]) return '';
     const n = (DECKS[id] || []).length;
     return '<button class="deck-item' + (id === S.deck ? ' on' : '') + '" data-act="pickDeck" data-d="' + id + '">' +
-      '<em>' + META[id].icon + '</em><b>' + esc(META[id].name) + '</b><span>' + n + ' 个</span></button>';
+      '<em>' + icon(id === 'wrong' ? 'flag' : 'book') + '</em><b>' + esc(META[id].name) + '</b><span>' + n + ' 个</span></button>';
   }).join('');
   openModal('<h3>选词书</h3><div class="deck-list">' + rows + '</div>' +
     '<div class="sheet-actions"><button class="btn ghost" data-act="close">关闭</button></div>');
@@ -12055,15 +12238,8 @@ function modalDecks(){
 /* ================= 第二屏：功能 ================= */
 function renderMore(){
   const list = words();
-  const now = Date.now(), tl = todayLog();
-  let learned = 0, mastered = 0;
-  for(let i = 0; i < list.length; i++){
-    const w = list[i], r = S.progress[kkey(w.w)];
-    if(knownHas(w.w)){ learned++; mastered++; continue; }
-    if(!r) continue;
-    learned++;
-    if(r.s >= MASTER) mastered++;
-  }
+  const known = new Set(S.known.map(w => w.w.toLowerCase()));
+  const learned = list.filter(w => known.has(w.w.toLowerCase()) || rec(w.w)).length;
   const dt = deckToday(S.deck);
   const doneToday = dt.new + dt.review;
 
@@ -12078,41 +12254,34 @@ function renderMore(){
   }).join('');
   const fcTotal = fc.reduce(function(a, b){ return a + b; }, 0);
 
-  $('#main').innerHTML = `<div class="ih-full"><div class="wrap">
-    <div class="more-head">
-      <button class="link" data-act="home">‹ 背单词</button>
-      <span class="more-deck">${esc(META[S.deck].name)}</span>
+  $('#main').innerHTML = `<div class="desk">
+    <div class="headline"><h1>我的词库</h1><button class="streak" data-act="decks">${icon('book')}${esc(META[S.deck].name)} ${icon('down')}</button></div>
+    <div class="columns">
+      <section>
+        <div class="caption"><h2>单词记录</h2></div>
+        <div class="rows">
+          ${entry('today','今日单词','本书已学 ' + doneToday + ' 词','home')}
+          ${entry('learned','全部已学','搜索单词或释义','more')}
+          ${entry('known','已标熟',S.known.length + ' 词','check')}
+          ${entry('wrong','高频错词',S.wrong.length + ' 词','flag')}
+        </div>
+      </section>
+      <section>
+        <div class="caption"><h2>当前词书</h2><button data-act="import">${icon('import')}导入词表</button></div>
+        <div class="rows">
+          ${entry('decks',META[S.deck].name,'已学 ' + learned + ' / ' + list.length,'book')}
+          ${entry('quiz','词汇测验',quizLabel(),'quiz')}
+        </div>
+        <div class="panel">
+          <div class="panel-h"><b>未来 7 天复习</b><span>共 ${fcTotal} 词</span></div>
+          <div class="fc">${fcHtml}</div>
+          <p class="fc-note">${fcTotal ? '复习间隔随熟悉程度调整，最短 1 天，最长 120 天。' : '暂无到期复习，学完新词后会自动安排。'}</p>
+        </div>
+      </section>
     </div>
-    <div class="tiles">
-      <div class="tile" data-act="learned" title="查看所有学过的词"><span>已学 ›</span><b>${learned}</b></div>
-      <div class="tile" data-act="today" title="看看今天背了哪些词"><span>今日已学 ›</span><b>${doneToday}</b></div>
-      <div class="tile"><span>连续打卡</span><b>${S.streak.count}</b><i>天</i></div>
-    </div>
-
-    <div class="sec-title">训练</div>
-    <div class="actions">
-      <button class="act" data-act="quiz"><em>🧠</em>测验</button>
-      <button class="act" data-act="read"><em>🎧</em>听读</button>
-      <button class="act" data-act="today"><em>📅</em>今日单词</button>
-    </div>
-
-    <div class="sec-title">词库</div>
-    <div class="actions">
-      <button class="act" data-act="stats"><em>📊</em>统计</button>
-      <button class="act" data-act="wrong"><em>⚠️</em>错词库${S.wrong.length ? `<i>${S.wrong.length}</i>` : ''}</button>
-      <button class="act" data-act="known"><em>✅</em>已掌握${S.known.length ? `<i>${S.known.length}</i>` : ''}</button>
-    </div>
-    <div class="actions">
-      <button class="act wide" data-act="import"><em>📥</em>导入词表</button>
-    </div>
-
-    ${list.length ? `<div class="sec-title">排期</div><div class="panel">
-      <div class="panel-h"><b>未来 7 天复习</b><span>艾宾浩斯遗忘曲线</span></div>
-      ${fcTotal ? `<div class="fc">${fcHtml}</div>` : '<p class="fc-empty">接下来 7 天没有到期的复习</p>'}
-      <p class="fc-note">复习节点:第 1、2、4、7、15、30、60、120 天 · 点「认识」往后推一档</p>
-    </div>` : ''}
-  </div></div>` + navBar('more');
+  </div>`;
 }
+
 
 function forecastCounts(){
   const start = new Date(); start.setHours(0, 0, 0, 0);
@@ -12129,6 +12298,10 @@ function forecastCounts(){
 }
 
 /* ================= 学习 ================= */
+// 已看过首张卡，但中途退出、还没进入复习排期。继续练习不占新词额度。
+function needsPractice(r){
+  return r && r.s === 0 && r.reps > 0 && !r.due;
+}
 function startSession(mode){
   const list = studyWords();
   if(!list.length){ toast('这个词书是空的,先导入些词吧'); return; }
@@ -12148,15 +12321,16 @@ function startSession(mode){
       const r = rec(w.w);
       return r && r.due && r.due <= now && !tl.ids[kkey(w.w)];
     });
+    const pending = list.filter(w => needsPractice(rec(w.w))).map(w => ({w, isNew:false}));
     const freshAll = list.filter(w => !rec(w.w));
     const allow = Math.max(0, S.settings.dailyNew - deckToday(S.deck).new);
     const pick = shuffle(freshAll.slice()).slice(0, allow);
     if(mode === 'review'){
       queue = shuffle(due.slice()).map(w => ({ w:w, isNew:false }));
     }else if(mode === 'new'){
-      queue = pick.map(w => ({ w:w, isNew:true }));
+      queue = pending.concat(pick.map(w => ({ w:w, isNew:true })));
     }else{
-      queue = shuffle(due.slice()).map(w => ({ w:w, isNew:false })).concat(pick.map(w => ({ w:w, isNew:true })));
+      queue = pending.concat(due.map(w => ({ w:w, isNew:false })), pick.map(w => ({ w:w, isNew:true })));
       shuffle(queue);
     }
   }
@@ -12224,7 +12398,7 @@ function renderQuestion(item){
     ? '<div class="q-word">' + esc(w.w) + '</div>' +
       '<div class="fp">' + (w.pos ? '<span class="ptag">' + esc(w.pos) + '</span>' : '') +
       (w.ph ? '<span class="ipa">' + esc(w.ph) + '</span>' : '') +
-      '<button class="spk" data-act="speak" aria-label="朗读单词">🔊</button></div>' +
+      '<button class="spk" data-act="speak" aria-label="朗读单词">' + icon('sound') + '</button></div>' +
       '<div class="q-ask">选出正确的释义</div>'
     : '<div class="q-mean">' + esc(w.m) + '</div>' +
       '<div class="q-ask">' + (isSpell ? ((w.pos ? esc(w.pos) + ' · ' : '') + '拼出这个单词') : '哪个单词是这个意思?') + '</div>';
@@ -12235,7 +12409,7 @@ function renderQuestion(item){
       '<div class="spell-hint">' + spellHint(w.w) + '</div>' +
       (item.qanswered
         ? '<div class="spell-given">你写的是：<b>' + esc(item.qinput || '') + '</b></div>'
-        : '<input id="spellIn" class="lrn-search" placeholder="输入单词…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+        : '<input id="spellIn" name="spellIn" aria-label="拼写单词" class="lrn-search" placeholder="输入单词…" autocomplete="off" autocapitalize="off" spellcheck="false">' +
           '<button class="btn primary wide" data-act="qsubmit">提交</button>') +
       '</div>';
   }else{
@@ -12269,8 +12443,8 @@ function renderQuestion(item){
     '<div class="q-card">' + prompt + '</div>' +
     body + fb +
     '<div class="card-tools">' +
-      '<button class="tool" data-act="markKnown">✅ 标熟</button>' +
-      (inWrong ? '<span class="tool on">⚠️ 已在错词库</span>'
+      '<button class="tool" data-act="markKnown">' + icon("check") + ' 标熟</button>' +
+      (inWrong ? '<span class="tool on">已在错词库</span>'
                : '<button class="tool" data-act="addWrong">＋ 加入错词库</button>') +
       '<a class="tool" href="' + oxUrl + '" target="_blank" rel="noopener noreferrer">牛津词典 ↗</a>' +
     '</div>' +
@@ -12307,6 +12481,7 @@ function nextQuestion(){
 }
 
 function renderCard(){
+  pageState();
   if(!sess){ CUR = 'home'; renderHome(); return; }
   while(sess.i < sess.queue.length && knownHas(sess.queue[sess.i].w.w)) sess.i++;   // 跳过本轮里被标熟的词
   if(sess.i >= sess.queue.length){ return renderDone(); }
@@ -12329,7 +12504,7 @@ function renderCard(){
   const ph = `<div class="fp">
       ${w.pos ? `<span class="ptag">${esc(w.pos)}</span>` : ''}
       ${w.ph ? `<span class="ipa">${esc(w.ph)}</span>` : ''}
-      <button class="spk" data-act="speak" aria-label="朗读单词">🔊</button>
+      <button class="spk" data-act="speak" aria-label="朗读单词">${icon("sound")}</button>
     </div>`;
 
   $('#main').innerHTML = `<div class="wrap pad">
@@ -12338,20 +12513,20 @@ function renderCard(){
       <div class="pbar"><i style="width:${pct.toFixed(1)}%"></i></div>
       <span class="tiny">${sess.i + 1}/${sess.queue.length}</span>
     </div>
-    <div class="flash" data-act="reveal">
+    <div class="flash">
       <div class="fw">${esc(w.w)}</div>
       ${ph}
       ${meta}
-      <div class="hint" id="hint">点一下卡片 看英文释义</div>
+      <button class="hint" id="hint" data-act="reveal">查看英文释义 ${icon("down")}</button>
       <div class="fm" id="fm" hidden>
-        <div class="pos">${esc(w.m)}<button class="spk xs" data-act="speakDef" aria-label="朗读释义">🔊</button></div>
-        ${w.ex ? `<div class="ex">${esc(w.ex)}<button class="spk xs" data-act="speakEx" aria-label="朗读例句">🔊</button></div>` : ''}
+        <div class="pos">${esc(w.m)}<button class="spk xs" data-act="speakDef" aria-label="朗读释义">${icon("sound")}</button></div>
+        ${w.ex ? `<div class="ex">${esc(w.ex)}<button class="spk xs" data-act="speakEx" aria-label="朗读例句">${icon("sound")}</button></div>` : ''}
       </div>
     </div>
     <div class="card-tools">
-      <button class="tool" data-act="markKnown" title="标熟后不再学习和复习">✅ 标熟</button>
+      <button class="tool" data-act="markKnown" title="标熟后不再学习和复习">${icon("check")} 标熟</button>
       ${inWrong
-        ? '<span class="tool on">⚠️ 已在错词库</span>'
+        ? '<span class="tool on">已在错词库</span>'
         : '<button class="tool" data-act="addWrong">＋ 加入错词库</button>'}
       <a class="tool" href="${oxUrl}" target="_blank" rel="noopener noreferrer" title="在牛津在线词典里查看">牛津词典 ↗</a>
     </div>
@@ -12372,6 +12547,7 @@ function reveal(){
   fm.hidden = false;
   if(rate) rate.hidden = false;
   if(hint) hint.hidden = true;
+  if(rate && CUR === 'study') rate.scrollIntoView({block:'nearest'});
 }
 
 /* 学习状态机
@@ -12454,12 +12630,13 @@ function applyGrade(word, g, key){
 
 /* 评分可撤销：只对「认识」保留一次快照，3.5 秒内可回退排期与今日计数 */
 function offerUndo(o){
+  clearTimeout(toastTimer);
   UNDO = o;
   clearTimeout(undoTimer);
   const t = $('#toast');
   const r = S.progress[o.key];
   const txt = o.completed
-    ? '🎉 复习全部完成 · 已进「已掌握」'
+    ? icon('check') + ' 复习全部完成 · 已进「已掌握」'
     : '认识 · ' + (r.s === 0 ? '还需连续答对 ' + Math.max(0, r.need - r.cs) + ' 次' : ladderDays(r.fz, r.s) + ' 天后再复习');
   t.innerHTML = txt +
     '<button class="undo" data-act="undo">撤销</button>';
@@ -12542,6 +12719,7 @@ function grade(g){
 
   sess.i++;
   save();
+  window.scrollTo(0,0);
   renderCard();
 
   if(casual) toast(g === 2 ? '记住了' : (g === 1 ? '再看一遍吧' : '这一轮还会再见到它'));
@@ -12554,15 +12732,19 @@ function grade(g){
 
 function renderDone(){
   CUR = 'done';
+  pageState();
   const dt = deckToday(S.deck);
   let mastered = 0;
-  words().forEach(w => { const r = rec(w.w); if(r && r.s >= MASTER) mastered++; });
+  const known = new Set(S.known.map(w => w.w.toLowerCase()));
+  words().forEach(w => { if(known.has(w.w.toLowerCase()) || rec(w.w)?.s >= MASTER) mastered++; });
   $('#main').innerHTML = `<div class="wrap pad"><div class="done">
-    <div class="emoji">🎉</div>
+    <div class="emoji">${icon("check")}</div>
     <h2>这一轮背完了</h2>
     <p class="sub">今天累计学了 ${dt.new + dt.review} 个词 · 已掌握 ${mastered} 个</p>
     <div class="sheet-actions" style="margin-top:26px">
-      <button class="btn ghost" data-act="again">再来一轮</button>
+      ${studyWords().some(w => rec(w.w)?.s > 0)
+        ? '<button class="btn ghost" data-act="random">随机复习</button>'
+        : '<button class="btn ghost" data-act="more">查看词库</button>'}
       <button class="btn ghost" data-act="today">今日单词</button>
       <button class="btn primary" data-act="home">回到首页</button>
     </div>
@@ -12571,10 +12753,18 @@ function renderDone(){
 }
 
 /* ================= 测验 ================= */
+function quizLabel(){
+  const ready = words().filter(w => rec(w.w)?.reps >= 2).length;
+  return ready < 4 ? '再练 ' + (4-ready) + ' 词解锁' : Math.min(ready,10) + ' 题';
+}
 function startQuiz(){
   const list = words();
   const learned = list.filter(w => { const r = rec(w.w); return r && r.reps >= 2; });
-  if(learned.length < 4){ toast('先练几个词,再来测验'); return; }
+  if(learned.length < 4){
+    openModal('<h3>词汇测验</h3><p class="sub">当前词书中，每个词练习至少 2 次，凑齐 4 个词就能测验。已达标 ' + learned.length + ' / 4 词。</p>' +
+      '<div class="sheet-actions"><button class="btn ghost" data-act="close">关闭</button><button class="btn primary" data-act="home">回到学习</button></div>');
+    return;
+  }
   const pick = shuffle(learned.slice()).slice(0, 10);
   quiz = {
     items: pick.map(w => ({ w:w, dir: Math.random() < 0.5 ? 'w2m' : 'm2w' })),
@@ -12586,12 +12776,13 @@ function startQuiz(){
 }
 
 function renderQuiz(){
+  pageState();
   if(!quiz){ CUR = 'home'; renderHome(); return; }
   if(quiz.i >= quiz.items.length){
     const total = quiz.items.length;
     const pctv = Math.round(quiz.right / total * 100);
     $('#main').innerHTML = `<div class="wrap pad"><div class="done">
-      <div class="emoji">${pctv >= 80 ? '🏆' : (pctv >= 50 ? '👍' : '💪')}</div>
+      <div class="emoji">${icon('quiz')}</div>
       <h2>测验结束</h2>
       <p class="sub">答对 ${quiz.right} / ${total}</p>
       <div class="sheet-actions" style="margin-top:26px">
@@ -12653,7 +12844,12 @@ function renderQuiz(){
 function renderStats(){
   const list = words();
   let learned = 0, mastered = 0;
-  list.forEach(w => { const r = rec(w.w); if(r && r.s > 0){ learned++; if(r.s >= MASTER) mastered++; } });
+  const known = new Set(S.known.map(w => w.w.toLowerCase()));
+  list.forEach(w => {
+    const r = rec(w.w), familiar = known.has(w.w.toLowerCase());
+    if(familiar || r) learned++;
+    if(familiar || r?.s >= MASTER) mastered++;
+  });
 
   const days = [];
   for(let i = 6; i >= 0; i--){
@@ -12668,17 +12864,17 @@ function renderStats(){
     let lr = 0;
     dl.forEach(w => {
       const r = S.progress[id + '::' + w.w];
-      if(r && r.s > 0) lr++;
+      if(r || known.has(w.w.toLowerCase())) lr++;
     });
     const p = dl.length ? Math.round(lr / dl.length * 100) : 0;
     return `<div class="deckrow">
-      <div class="dr-top"><b>${META[id].icon} ${esc(META[id].name)}${id === S.deck ? ' · 当前' : ''}</b><span>${lr}/${dl.length}</span></div>
+      <div class="dr-top"><b>${esc(META[id].name)}${id === S.deck ? ' · 当前' : ''}</b><span>${lr}/${dl.length}</span></div>
       <div class="mini-bar"><i style="width:${p}%"></i></div>
     </div>`;
   }).join('');
 
   $('#main').innerHTML = `<div class="wrap pad">
-    <div class="study-bar"><button class="link" data-act="home">← 返回</button><div class="pbar" style="opacity:0"></div><span class="tiny"></span></div>
+    <div class="study-bar"><button class="link" data-act="home">← 返回</button><h1>学习统计</h1></div>
     <div class="stat-grid">
       <div class="stat"><span>当前词书已学</span><b>${learned}</b></div>
       <div class="stat"><span>已掌握</span><b>${mastered}</b></div>
@@ -12727,7 +12923,15 @@ function readList(){
 function readWords(text){ return String(text || '').match(WORD_RE) || []; }
 function readAudioUrl(id){ return id ? 'https://audio.tatoeba.org/sentences/eng/' + id + '.mp3' : ''; }
 
+let activeRecognition = null;
 function stopReadAudio(){
+  if(activeRecognition){
+    const instance = activeRecognition;
+    activeRecognition = null;
+    readBusy = false;
+    instance.onend = instance.onresult = instance.onerror = null;
+    try{ instance.abort(); }catch(e){}
+  }
   clearTimeout(readTimer);
   readLoop = false;
   if(readAudio){ try{ readAudio.pause(); }catch(e){} readAudio = null; }
@@ -12753,13 +12957,22 @@ function readPlay(slow, onDone){
       const a = new Audio(url);
       readAudio = a;
       a.onended = done;
-      a.onerror = function(){ readUsingTTS = true; readAudio = null; speak(s.text, S.settings.ttsRate || 0.9, done); renderRead(); };
+      const fallback = function(){
+        if(readAudio !== a || CUR !== 'read') return;
+        readAudio = null;
+        readUsingTTS = true;
+        speak(s.text, S.settings.ttsRate || 0.9, done);
+        renderRead();
+      };
+      a.onerror = fallback;
       const p = a.play();
-      if(p && p.catch) p.catch(function(){ readUsingTTS = true; readAudio = null; speak(s.text, S.settings.ttsRate || 0.9, done); renderRead(); });
+      if(p && p.catch) p.catch(fallback);
+      renderRead();
       return;
     }catch(e){ readUsingTTS = true; }
   }
-  readUsingTTS = !!(url || slow);
+  readUsingTTS = true;
+  renderRead();
   speak(s.text, slow ? 0.72 : (S.settings.ttsRate || 0.9), done);
 }
 
@@ -12774,7 +12987,7 @@ function renderRead(){
   if(!list.length){
     $('#main').innerHTML = '<div class="wrap pad">' +
       '<div class="read-levels">' + chips + '</div>' +
-      '<div class="done"><div class="emoji">🎧</div><h2>这个难度还没有句子</h2>' +
+      '<div class="done"><div class="emoji">' + icon('read') + '</div><h2>这个难度还没有句子</h2>' +
       '<p class="sub">换个难度，或者自己加一句</p>' +
       '<div class="sheet-actions" style="margin-top:20px"><button class="btn primary" data-act="readAdd">添加句子</button></div></div>' +
       '</div>';
@@ -12792,7 +13005,7 @@ function renderRead(){
     const m = readMarks ? readMarks[wi] : '';
     const idx = wi;
     wi++;
-    return '<span class="tk' + (m ? ' tk-' + m : '') + '" data-act="readWord" data-i="' + idx + '">' + esc(seg) + '</span>';
+    return '<button class="tk' + (m ? ' tk-' + m : '') + '" data-act="readWord" data-i="' + idx + '">' + esc(seg) + '</button>';
   }).join('');
 
   let score = '';
@@ -12818,30 +13031,30 @@ function renderRead(){
     : '自定义句子，没有真人录音，播放使用本机语音合成';
 
   $('#main').innerHTML = '<div class="wrap pad">' +
-    '<div class="study-bar"><button class="link" data-act="home">← 返回</button>' +
+    '<div class="study-bar"><button class="link" data-act="home">← 返回</button><h1>听读训练</h1>' +
       '<div class="pbar"><i style="width:' + ((readIdx + 1) / list.length * 100).toFixed(1) + '%"></i></div>' +
       '<span class="tiny">' + (readIdx + 1) + '/' + list.length + '</span></div>' +
     '<div class="read-levels">' + chips + '</div>' +
     '<div class="read-card">' +
       '<div class="read-meta">' + (item.lv ? '<span class="badge ox">' + esc(item.lv) + '</span>' : '') +
-      (readUsingTTS ? '<span class="badge">本机语音</span>' : '<span class="badge">真人录音</span>') + '</div>' +
+      (!item.id || readUsingTTS ? '<span class="badge">本机语音</span>' : '<span class="badge">真人录音</span>') + '</div>' +
       '<p class="read-text">' + body + '</p>' +
       '<p class="read-src">' + src + '</p>' +
     '</div>' +
     '<div class="read-tools">' +
-      '<button class="btn primary" data-act="readPlay">▶ 播放</button>' +
-      '<button class="btn ghost" data-act="readSlow">🐢 慢速</button>' +
-      '<button class="btn ghost' + (readLoop ? ' active' : '') + '" data-act="readLoop">🔁 循环</button>' +
+      '<button class="btn primary" data-act="readPlay">' + icon('play') + ' 播放</button>' +
+      '<button class="btn ghost" data-act="readSlow">' + icon('slow') + ' 慢速</button>' +
+      '<button class="btn ghost' + (readLoop ? ' active' : '') + '" aria-pressed="' + readLoop + '" data-act="readLoop">' + icon('repeat') + ' 循环</button>' +
       '<button class="btn ' + (readBusy ? 'ghost' : 'accent') + '" data-act="readStart">' +
-        (readBusy ? '识别中…' : '🎤 开始跟读') + '</button>' +
+        (readBusy ? '识别中…' : icon('mic') + ' 开始跟读') + '</button>' +
     '</div>' +
     score +
     '<div class="read-nav">' +
-      '<button class="btn ghost" data-act="readPrev">‹ 上一句</button>' +
+      '<button class="btn ghost" data-act="readPrev" ' + (readIdx === 0 ? 'disabled' : '') + '>‹ 上一句</button>' +
       '<button class="btn ghost" data-act="readAdd">＋ 自定义</button>' +
-      '<button class="btn ghost" data-act="readNext">下一句 ›</button>' +
+      '<button class="btn ghost" data-act="readNext" ' + (readIdx === list.length-1 ? 'disabled' : '') + '>下一句 ›</button>' +
     '</div>' +
-    '<p class="read-note">跟读后按词判定：<b class="g">绿色</b> 发音到位 · <b>黑色</b> 一般 · <b class="r">红色</b> 没说对。点任意单词可单独听发音。</p>' +
+    '<p class="read-note">点击单词可单独听发音。跟读后，<b class="g">加粗</b>表示读对，<b class="r">波浪线</b>标出需要再练的词。</p>' +
   '</div>';
 }
 
@@ -12893,6 +13106,7 @@ function startReadTest(){
   const text = (readList()[readIdx] || {}).text || '';
   const target = readWords(text);
   if(!target.length) return;
+  stopReadAudio();
   readBusy = true;
   readMarks = null;
   renderRead();
@@ -12900,12 +13114,15 @@ function startReadTest(){
   const finish = function(marks){
     if(done) return;
     done = true;
+    activeRecognition = null;
     readBusy = false;
+    if(CUR !== 'read' || readList()[readIdx]?.text !== text) return;
     readMarks = marks;
     renderRead();
   };
   try{
     const rec = new SR();
+    activeRecognition = rec;
     rec.lang = 'en-US';
     rec.interimResults = false;
     rec.continuous = false;
@@ -12932,6 +13149,7 @@ function startReadTest(){
     };
     rec.start();
   }catch(err){
+    activeRecognition = null;
     readBusy = false;
     renderRead();
     toast('启动失败：' + (err && err.message));
@@ -12941,7 +13159,7 @@ function startReadTest(){
 function modalReadAdd(){
   openModal('<h3>添加跟读句子</h3>' +
     '<p class="sub">一句一行。自己加的句子没有真人录音，播放时用本机语音合成。</p>' +
-    '<textarea id="readText" placeholder="I never look back, darling. It distracts from the now."></textarea>' +
+    '<textarea id="readText" name="readText" autocomplete="off" aria-label="自定义句子" placeholder="I never look back, darling. It distracts from the now."></textarea>' +
     '<div class="sheet-actions">' +
       '<button class="btn ghost" data-act="close">取消</button>' +
       '<button class="btn primary" data-act="doReadAdd">添加</button>' +
@@ -12953,6 +13171,7 @@ function doReadAdd(){
   if(!ta) return;
   const lines = ta.value.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(Boolean);
   if(!lines.length){ toast('没读到内容'); return; }
+  stopReadAudio();
   S.readSent = (S.readSent || []).concat(lines).slice(-200);
   save();
   closeModal();
@@ -13037,7 +13256,7 @@ function renderToday(){
       '<em class="tst">' + esc(wordStatus(S.progress[k])) + '</em></div>';
   }).join('');
   $('#main').innerHTML = '<div class="wrap pad">' +
-    '<div class="study-bar"><button class="link" data-act="home">← 返回</button>' +
+    '<div class="study-bar"><button class="link" data-act="home">← 返回</button><h1>今日单词</h1>' +
       '<div class="pbar" style="opacity:0"></div><span class="tiny">' + keys.length + ' 个</span></div>' +
     '<div class="card section"><h3>今日单词<span class="sub">' + (l.new || 0) + ' 个新词 · ' + (l.review || 0) + ' 次复习</span></h3>' +
       '<p class="sub">今天动过 ' + keys.length + ' 个词，按学习的先后顺序排列。' +
@@ -13100,7 +13319,7 @@ function learnFiltered(){
 function lrnRows(list){
   if(!list.length){
     const has = learnAll().length;
-    return '<div class="done" style="padding:26px 10px"><div class="emoji">📚</div>' +
+    return '<div class="done" style="padding:26px 10px"><div class="emoji">' + icon('book') + '</div>' +
       '<h2>' + (has ? '没有符合条件的词' : '还没有学过任何词') + '</h2>' +
       '<p class="sub">' + (has ? '换个筛选条件，或者清空搜索框' : '先去背几个，这里就会记下来') + '</p></div>';
   }
@@ -13136,10 +13355,10 @@ function renderLearned(){
   }).join('');
   const list = learnFiltered();
   $('#main').innerHTML = '<div class="wrap pad">' +
-    '<div class="study-bar"><button class="link" data-act="home">← 返回</button>' +
+    '<div class="study-bar"><button class="link" data-act="home">← 返回</button><h1>已学单词</h1>' +
       '<div class="pbar" style="opacity:0"></div><span class="tiny" id="lrnCount">' + list.length + ' 个</span></div>' +
     '<div class="read-levels">' + chips + '</div>' +
-    '<input id="lrnQ" class="lrn-search" type="search" placeholder="搜单词或释义…" value="' + esc(lrnQ) + '">' +
+    '<input id="lrnQ" name="lrnQ" autocomplete="off" aria-label="搜索已学单词或释义" class="lrn-search" type="search" placeholder="搜单词或释义…" value="' + esc(lrnQ) + '">' +
     '<div id="lrnList">' + lrnRows(list) + '</div>' +
     '</div>';
 }
@@ -13163,16 +13382,33 @@ function renderKnownPage(){
       (list.length
         ? '<div class="wrows">' + rows + '</div>' +
           '<div class="sheet-actions"><button class="btn ghost" data-act="clearKnown">全部取消标熟</button></div>'
-        : '<p class="sub" style="margin-top:14px">还没有标熟的词。学习时点卡片上的「✅ 标熟」就行。</p>') +
+        : '<p class="sub" style="margin-top:14px">还没有标熟的词。学习时点卡片上的「标熟」就行。</p>') +
     '</div></div>';
 }
 
 /* ================= 弹层 ================= */
+let opener;
 function openModal(html){
-  $('#sheet').innerHTML = html;
+  const sheet = $('#sheet');
+  if($('#modal').hidden) opener = document.activeElement;
+  sheet.innerHTML = html;
+  if(!sheet.querySelector('[data-act=close]')){
+    sheet.insertAdjacentHTML('afterbegin','<button class="iconbtn dismiss" data-act="close" aria-label="关闭">×</button>');
+  }
+  sheet.setAttribute('aria-label',sheet.querySelector('h3')?.textContent || '选项');
   $('#modal').hidden = false;
+  document.body.classList.add('modal-open');
+  $('#main').inert = $('.topbar').inert = true;
+  sheet.scrollTop = 0;
+  sheet.focus({preventScroll:true});
 }
-function closeModal(){ $('#modal').hidden = true; }
+function closeModal(){
+  if($('#modal').hidden) return;
+  $('#modal').hidden = true;
+  document.body.classList.remove('modal-open');
+  $('#main').inert = $('.topbar').inert = false;
+  (opener?.isConnected ? opener : $('#main')).focus({preventScroll:true});
+}
 
 function modalImport(){
   openModal(`<h3>导入我的词表</h3>
@@ -13180,7 +13416,7 @@ function modalImport(){
       ① 竖线分隔:<code>abandon|/əˈbændən/|to leave somebody for ever|They had to abandon the plan.</code> 音标和例句可以省。<br>
       ② 空格或逗号分隔:<code>abandon to leave somebody for ever</code></p>
     <p class="sub" style="margin-top:8px">当前「我的词表」有 ${S.custom.length} 个词 · <button class="link" style="padding:0;text-decoration:underline" data-act="customList">管理</button></p>
-    <textarea id="importText" placeholder="abandon|/əˈbændən/|to leave somebody or something and never come back|They had to abandon the plan.
+    <textarea id="importText" name="importText" autocomplete="off" aria-label="导入词表" placeholder="abandon|/əˈbændən/|to leave somebody or something and never come back|They had to abandon the plan.
 abandon to leave somebody and never come back"></textarea>
     <div class="sheet-actions">
       <button class="btn ghost" data-act="close">取消</button>
@@ -13199,7 +13435,7 @@ function parseImport(text){
       const p = line.split('|').map(s => s.trim());
       w = p[0] || '';
       const a = p[1] || '', b = p[2] || '', c = p[3] || '', f = p[4] || '';
-      if(a.charAt(0) === '/'){ ph = a; m = b; ex = c; pos = f; }
+      if(!a || a.charAt(0) === '/'){ ph = a; m = b; ex = c; pos = f; }
       else { m = a; ph = b; ex = c; pos = f; }
     }else{
       const mm = line.match(/^([A-Za-z][A-Za-z'\u2019\-. ]*?)\s*[,，\t]\s*(.+)$/) ||
@@ -13217,7 +13453,7 @@ function doImport(){
   const ta = $('#importText');
   if(!ta) return;
   const rows = parseImport(ta.value);
-  if(!rows.length){ toast('没解析出词,检查下格式'); return; }
+  if(!rows.length){ toast('请每行填写一个单词和释义，如 river|a long stream'); ta.focus(); return; }
   const seen = {};
   S.custom.forEach(x => { seen[x.w.toLowerCase()] = 1; });
   let added = 0;
@@ -13231,25 +13467,17 @@ function doImport(){
   save();
   S.deck = 'custom';
   save();
-  renderDeckSelect();
   closeModal();
   show('home');
   toast(added ? '导入 ' + added + ' 个词' : '这些词都已经有了');
 }
 
-function renderDeckSelect(){
-  const sel = $('#deckSel');
-  sel.innerHTML = Object.keys(META).map(id => {
-    const n = (DECKS[id] || []).length;
-    return `<option value="${id}" ${id === S.deck ? 'selected' : ''}>${META[id].name} · ${n}</option>`;
-  }).join('');
-}
 function modalSettings(){
   openModal(`<h3>设置</h3>
     <div class="field" style="display:block">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-        <div><label for="dailyNew">每天要背的词</label><div class="sub">直接填数字，想背多少填多少</div></div>
-        <div class="numwrap"><input type="number" id="dailyNew" min="1" max="500" step="1" value="${S.settings.dailyNew}"><span>个</span></div>
+        <div><label for="dailyNew">每天要背的词</label><div class="sub">每天学习 1 至 500 个新词</div></div>
+        <div class="numwrap"><input type="number" id="dailyNew" inputmode="numeric" name="dailyNew" autocomplete="off" min="1" max="500" step="1" value="${S.settings.dailyNew}"><span>个</span></div>
       </div>
       <div class="presets">
         ${[10, 20, 30, 50, 100].map(n => `<button class="chip${n === S.settings.dailyNew ? ' on' : ''}" data-act="setDaily" data-n="${n}">${n}</button>`).join('')}
@@ -13257,22 +13485,22 @@ function modalSettings(){
     </div>
     <div class="field">
       <div><label for="autoSpeak">自动发音</label><div class="sub">翻开新卡片时自动朗读单词</div></div>
-      <input type="checkbox" id="autoSpeak" ${S.settings.autoSpeak ? 'checked' : ''}>
+      <input type="checkbox" id="autoSpeak" name="autoSpeak" ${S.settings.autoSpeak ? 'checked' : ''}>
     </div>
     <div class="field">
       <div><label for="ttsRate">朗读语速</label><div class="sub">0.6 慢 / 1.2 快</div></div>
       <div style="display:flex;align-items:center;gap:10px">
-        <input type="range" id="ttsRate" min="0.6" max="1.2" step="0.1" value="${S.settings.ttsRate}">
+        <input type="range" id="ttsRate" name="ttsRate" min="0.6" max="1.2" step="0.1" value="${S.settings.ttsRate}">
         <b id="ttsRateVal" style="width:28px;text-align:right">${S.settings.ttsRate}</b>
       </div>
     </div>
     <div class="field">
-      <div><label>我的词表</label><div class="sub">已导入 ${S.custom.length} 个词,可逐个删除或全部清空</div></div>
-      <button class="danger" data-act="customList">管理</button>
+      <div><label>我的词表</label><div class="sub">已导入 ${S.custom.length} 个词</div></div>
+      <button class="chip" data-act="customList">管理</button>
     </div>
     <div class="field">
-      <div><label>高频错词</label><div class="sub">已收录 ${S.wrong.length} 个,可查看和手动删除</div></div>
-      <button class="danger" data-act="wrong">查看</button>
+      <div><label>高频错词</label><div class="sub">已收录 ${S.wrong.length} 个词</div></div>
+      <button class="chip" data-act="wrong">查看</button>
     </div>
     <div class="field">
       <div><label>每日提醒</label><div class="sub">${remindStatusText()}</div></div>
@@ -13309,12 +13537,13 @@ function modalCustom(){
 function delCustom(i){
   const w = S.custom[i];
   if(!w) return;
+  if(!confirm('确定删除「' + w.w + '」及其学习进度？')) return;
   S.custom.splice(i, 1);
   delete S.progress['custom::' + w.w];
   const tl = todayLog();
   delete tl.ids['custom::' + w.w];
   save();
-  renderDeckSelect();
+  if(CUR === 'home' || CUR === 'more') render();
   modalCustom();
   toast('已删除 ' + w.w);
 }
@@ -13334,7 +13563,6 @@ function clearCustom(){
     delete tl.decks.custom;
   }
   save();
-  renderDeckSelect();
   closeModal();
   show('home');
   toast('已清空我的词表');
@@ -13469,7 +13697,7 @@ async function cloudPull(){
 function refreshAcctBtn(){
   const b = $('#acctBtn');
   if(!b) return;
-  b.textContent = '👤';
+  b.innerHTML = icon('account');
   b.style.color = AUTH ? (cloudState === 'err' ? 'var(--bad)' : 'var(--accent)') : '';
   b.title = AUTH
     ? ('已登录 ' + AUTH.email + ' · ' + ({ saving:'同步中…', ok:'已同步', err:'同步失败' }[cloudState] || '未同步'))
@@ -13494,9 +13722,9 @@ function modalAccount(){
   }
   openModal('<h3>登录 / 注册</h3>' +
     '<p class="sub">登录后进度会存到云端，换设备也能接着背。邮箱加密码即可，不需要手机号。</p>' +
-    '<input id="acctEmail" class="lrn-search" type="email" placeholder="邮箱" autocomplete="email">' +
-    '<input id="acctPwd" class="lrn-search" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password">' +
-    '<p class="sub" id="acctMsg" style="color:var(--bad)"></p>' +
+    '<input id="acctEmail" name="acctEmail" aria-label="邮箱" class="lrn-search" type="email" spellcheck="false" placeholder="邮箱" autocomplete="email">' +
+    '<input id="acctPwd" name="acctPwd" aria-label="密码" class="lrn-search" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password">' +
+    '<p class="sub" id="acctMsg" role="status" style="color:var(--bad)"></p>' +
     '<div class="sheet-actions">' +
       '<button class="btn ghost" data-act="acctSignUp">注册</button>' +
       '<button class="btn primary" data-act="acctSignIn">登录</button>' +
@@ -13637,16 +13865,6 @@ function remindStatusText(){
   if(Notification.permission === 'granted') return st.push ? '已开启 · 每天 9:00 · 关掉页面也会推送' : '已开启 · 每天 9:00 · 仅页面开着时';
   return '通知权限被拒绝，已退回页面内提醒';
 }
-function askReminder(){
-  openModal(`<div class="remind-pop">
-    <div class="remind-emoji">☀️</div>
-    <h3>要不要每天 9 点被我喊一句？</h3>
-    <p class="sub">开个通知，我每天早上 9 点提醒你背单词。<br>不开也行，我不会生气——只会有一点点 (・∀・)</p>
-    <div class="sheet-actions">
-      <button class="btn ghost" data-act="notifyLater">不用啦</button>
-      <button class="btn primary" data-act="notifyAllow">好呀，喊我</button>
-    </div></div>`);
-}
 async function enableReminder(){
   const st = remindState();
   st.asked = true;
@@ -13740,14 +13958,7 @@ function bootReminder(){
   const st = remindState();
   initSW();
   scheduleReminder();
-  if(!st.asked){
-    // 首次使用：等首页落定再问，避免和首屏渲染抢注意力
-    setTimeout(function(){
-      const s2 = remindState();
-      if(s2.asked || CUR !== 'home' || !$('#modal').hidden) return;
-      askReminder();
-    }, 1800);
-  }else if(st.on){
+  if(st.on){
     setTimeout(checkReminder, 1500);        // 打开就补一次当天漏掉的
   }
 }
@@ -13757,7 +13968,10 @@ document.addEventListener('visibilitychange', function(){
 
 document.addEventListener('click', function(e){
   const el = e.target.closest('[data-act]');
-  if(!el) return;
+  if(!el){
+    if(e.target.closest('.flash') && !window.getSelection()?.toString()) reveal();
+    return;
+  }
   const act = el.dataset.act;
   switch(act){
     case 'speak':
@@ -13776,7 +13990,6 @@ document.addEventListener('click', function(e){
     case 'qnext': nextQuestion(); break;
     case 'start': startSession('scheduled'); break;
     case 'random': startSession('random'); break;
-    case 'again': startSession('scheduled'); break;
     case 'quiz': startQuiz(); break;
     case 'quizAgain': startQuiz(); break;
     case 'stats': show('stats'); break;
@@ -13788,7 +14001,7 @@ document.addEventListener('click', function(e){
     case 'decks': modalDecks(); break;
     case 'pickDeck': {
       const d = el.dataset.d;
-      if(d && META[d]){ S.deck = d; save(); renderDeckSelect(); closeModal(); show('home'); }
+      if(d && META[d]){ S.deck = d; save(); closeModal(); show('home'); }
       break;
     }
     case 'known': show('known'); break;
@@ -13806,13 +14019,14 @@ document.addEventListener('click', function(e){
       break;
     }
     case 'delKnown': {
+      if(!confirm('取消标熟并放回学习和复习队列？')) return;
       const i = parseInt(el.dataset.i, 10);
       const e = delKnown(i);
       if(e){ toast('已取消标熟：' + e.w); renderKnownPage(); }
       break;
     }
     case 'clearKnown': {
-      if(!S.known.length) return;
+      if(!S.known.length || !confirm('将全部 ' + S.known.length + ' 个标熟词放回学习和复习队列？')) return;
       const n = S.known.length;
       S.known = [];
       DECKS.known = S.known;
@@ -13852,13 +14066,6 @@ document.addEventListener('click', function(e){
       refreshLrnList();
       break;
     case 'home': show('home'); break;
-    case 'notifyAllow': enableReminder(); break;
-    case 'notifyLater':
-      remindState().asked = true;
-      save();
-      closeModal();
-      toast('行吧，那我就在页面里提醒你 (・∀・)');
-      break;
     case 'notifyToggle':
       if(remindState().on) disableReminder(); else enableReminder();
       break;
@@ -13874,8 +14081,8 @@ document.addEventListener('click', function(e){
     case 'readPlay': readPlay(false); break;
     case 'readSlow': readPlay(true); break;
     case 'readLoop':
-      readLoop = !readLoop;
-      if(readLoop) readPlay(false);
+      if(readLoop) stopReadAudio();
+      else { readLoop = true; readPlay(false); }
       renderRead();
       break;
     case 'readPrev': stopReadAudio(); readIdx--; readMarks = null; readLast = ''; readUsingTTS = false; renderRead(); break;
@@ -13892,8 +14099,8 @@ document.addEventListener('click', function(e){
     }
     case 'wrong': show('wrong'); break;
     case 'delWrong': {
+      if(!confirm('从错词库移除这个词？')) return;
       const gone = delWrong(parseInt(el.dataset.i, 10));
-      renderDeckSelect();
       renderWrongPage();
       if(gone) toast('已删除 ' + gone.w);
       break;
@@ -13904,7 +14111,6 @@ document.addEventListener('click', function(e){
       S.wrong.splice(0, S.wrong.length);
       DECKS.wrong = S.wrong;
       save();
-      renderDeckSelect();
       renderWrongPage();
       toast('错词库已清空');
       break;
@@ -13913,7 +14119,6 @@ document.addEventListener('click', function(e){
       if(!S.wrong.length){ toast('错词库还是空的'); return; }
       S.deck = 'wrong';
       save();
-      renderDeckSelect();
       startSession('all');
       break;
     }
@@ -13923,7 +14128,7 @@ document.addEventListener('click', function(e){
       toast(added ? '已加入错词库' : '已经在错词库里了');
       if(added){
         // 就地改状态，不重渲染，免得把已经翻开的释义又盖上
-        el.textContent = '⚠️ 已在错词库';
+        el.textContent = '已在错词库';
         el.classList.add('on');
         el.removeAttribute('data-act');
       }
@@ -13954,6 +14159,7 @@ document.addEventListener('click', function(e){
       renderQuiz();
       break;
     case 'resetDeck': {
+      if(!confirm('确定清空「' + META[S.deck].name + '」的学习进度？此操作无法撤销。')) return;
       const deck = S.deck;
       const prefix = deck + '::';
       Object.keys(S.progress).forEach(kk => { if(kk.indexOf(prefix) === 0) delete S.progress[kk]; });
@@ -13982,6 +14188,7 @@ document.addEventListener('click', function(e){
       if(c) S.settings.autoSpeak = !!c.checked;
       if(sp) S.settings.ttsRate = parseFloat(sp.value) || 0.9;
       save(); closeModal();
+      if(CUR === 'home') renderHome();
       toast('设置已保存 · 每天 ' + S.settings.dailyNew + ' 个词');
       break;
     }
@@ -14012,7 +14219,6 @@ function slideIn(dir){
   const el = $('#main');
   if(!el || !el.classList) return;
   el.classList.remove('slide-l', 'slide-r');
-  void el.offsetWidth;
   el.classList.add(dir === 'left' ? 'slide-l' : 'slide-r');
   setTimeout(function(){ if(el.classList) el.classList.remove('slide-l', 'slide-r'); }, 340);
 }
@@ -14024,9 +14230,10 @@ function resetDragStyle(el){
 }
 
 document.addEventListener('touchstart', function(e){
-  if(CUR !== 'home' && CUR !== 'more') return;
+  if(!$('#modal').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || (CUR !== 'home' && CUR !== 'more')) return;
   if(!e.touches || !e.touches.length) return;
   swX = e.touches[0].clientX;
+  if(swX < 24 || swX > innerWidth - 24) return;
   swY = e.touches[0].clientY;
   dragX = 0;
   dragging = true;
@@ -14080,15 +14287,26 @@ document.addEventListener('touchend', function(e){
 }, { passive: true });
 
 document.addEventListener('keydown', function(e){
-  if((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')){ undoGrade(); return; }
   if(!$('#modal').hidden){
     if(e.key === 'Escape') closeModal();
+    if(e.key === 'Tab'){
+      const controls = Array.from($('#sheet').querySelectorAll('button,input,select,textarea,a[href]')).filter(el => !el.disabled && el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length-1];
+      if(!first){ e.preventDefault(); return; }
+      if(document.activeElement === $('#sheet') || document.activeElement === (e.shiftKey ? first : last)){
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    }
     return;
   }
+  if(e.isComposing) return;
+  if(!e.target.matches('input,textarea') && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ undoGrade(); return; }
+  if(e.code === 'Space' && e.target.closest('button,a,input')) return;
   if(CUR === 'study' && sess){
     const cur = sess.queue[sess.i];
     const isQ = cur && cur.qtype && cur.qtype !== 'flash';
-    if(isQ && cur.qanswered && e.key === 'Enter'){ e.preventDefault(); nextQuestion(); return; }
+    if(isQ && cur.qanswered && e.key === 'Enter' && !e.target.closest('button,a')){ e.preventDefault(); nextQuestion(); return; }
     if(isQ && !cur.qanswered){
       if(cur.qtype === 'spell' && e.key === 'Enter'){ e.preventDefault(); submitSpell(); return; }
       if(/^[1-4]$/.test(e.key) && cur.qopts && cur.qopts[parseInt(e.key, 10) - 1]){
@@ -14110,15 +14328,9 @@ $('#modal').addEventListener('click', function(e){
   if(e.target === this) closeModal();
 });
 
-$('#deckSel').addEventListener('change', function(){
-  S.deck = this.value;
-  save();
-  sess = null; quiz = null;
-  show('home');
-});
 
 /* ================= 启动 ================= */
-renderDeckSelect();
+setupHeader();
 refreshAcctBtn();
 show('home');
 bootReminder();
