@@ -12321,7 +12321,7 @@ function startSession(mode){
       const r = rec(w.w);
       return r && r.due && r.due <= now && !tl.ids[kkey(w.w)];
     });
-    const pending = list.filter(w => needsPractice(rec(w.w))).map(w => ({w, isNew:false}));
+    const pending = list.filter(w => needsPractice(rec(w.w))).map(w => ({w, isNew:false, resumed:true}));
     const freshAll = list.filter(w => !rec(w.w));
     const allow = Math.max(0, S.settings.dailyNew - deckToday(S.deck).new);
     const pick = shuffle(freshAll.slice()).slice(0, allow);
@@ -12360,7 +12360,7 @@ function pickQType(item){
   const seen = (sess && sess.appear) ? (sess.appear[key] || 0) : 0;
   const r = S.progress[key];
   // 新词第一次出现先走闪卡，认一遍再考
-  if(seen === 0 && (!r || r.s === 0)) return 'flash';
+  if(!item.resumed && seen === 0 && (!r || r.s === 0)) return 'flash';
   let t = Q_TYPES[Math.floor(Math.random() * Q_TYPES.length)];
   if(t === qLastType) t = Q_TYPES[(Q_TYPES.indexOf(t) + 1) % Q_TYPES.length];
   qLastType = t;
