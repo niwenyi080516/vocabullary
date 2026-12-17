@@ -297,7 +297,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
 
 /* ===== 提示 ===== */
 .toast{
-  position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;
+  position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:99;
   background:#101827;color:#fff;padding:11px 18px;border-radius:99px;font-size:13.5px;
   box-shadow:0 12px 30px rgba(0,0,0,.32);animation:fadeUp .2s ease both;max-width:86vw;text-align:center;
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;
@@ -569,30 +569,89 @@ h1{font-size:30px;line-height:1.3;letter-spacing:.02em}
 [data-page=study] .q-ask,[data-page=quiz] .q-ask{font-size:14px;margin-top:10px}
 [data-page=study] .opt,[data-page=quiz] .opt{min-height:56px;padding:15px 18px;font-size:15px}
 [data-page=study] .qfb{line-height:1.6}
-@media(max-width:760px){
-  [data-page=study] .wrap.pad,[data-page=quiz] .wrap.pad{padding:0 20px 32px}
-  [data-page=study] .study-bar,[data-page=quiz] .study-bar{padding:18px 0 22px;gap:14px}
-  [data-page=study] .flash{min-height:360px;padding:26px 24px 36px}
-  [data-page=study] .fw{margin-top:40px}
-  [data-page=study] .fp{margin-top:18px}
-  [data-page=study] .wmeta{margin-top:22px;gap:8px}
-  [data-page=study] .hint{margin-top:38px;min-height:50px}
-  [data-page=study] .fm{margin-top:30px;padding-top:26px}
-  [data-page=study] .pos{font-size:17px;line-height:1.8}
-  [data-page=study] .ex{font-size:16px;line-height:1.8;margin-top:28px}
-  [data-page=study] .rate{gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:16px}
-  [data-page=study] .rate-btn{min-height:56px;font-size:14px}
-  [data-page=study] .card-tools{gap:8px;margin:18px 0 4px}
-  [data-page=study] .tool{padding:8px 10px;font-size:13px}
-  [data-page=study] .q-card,[data-page=quiz] .q-card{min-height:200px;padding:28px 24px}
-  [data-page=study] .opts,[data-page=quiz] .opts{gap:12px;margin-top:20px}
-  [data-page=study] .opt,[data-page=quiz] .opt{padding:18px 20px;line-height:1.6}
+.compact-mode,.compact-menu{display:none}
+.leave .ico{width:16px;margin-right:4px}
+.lesson-menu h3{overflow-wrap:anywhere}
+.lesson-menu .wmeta{justify-content:flex-start;margin:12px 0 20px}
+.lesson-menu .card-tools{display:contents}
+.lesson-menu .tool{display:flex;align-items:center;width:100%;gap:12px;padding:14px 4px;
+  font-size:15px;color:var(--ink2);border-radius:0;border-bottom:1px solid var(--line)}
+.lesson-menu .tool .ico{color:var(--accent)}
+.fm .meaning-label{display:flex;align-items:center;justify-content:space-between;margin:0;color:var(--accent);font-size:13px}
+.fm .meaning-label:not(:first-child){margin-top:22px}
+.fm .spk.xs{background:transparent;margin-right:-9px}
+.fm .spk.xs:hover{background:var(--accent-soft)}
+[data-page=study] .fm .ex{margin-top:0}
+@media(max-width:760px), (max-width:1000px) and (max-height:500px) and (pointer:coarse){
+  /* 手机学习时只留一行导航，主要操作与阅读内容分开。 */
+  :is([data-page=study],[data-page=quiz]) .topbar,
+  .leave span,.flash .study-label,.flash .wmeta,#main .card-tools{display:none}
+  :is([data-page=study],[data-page=quiz]) #main{padding:0}
+  :is([data-page=study],[data-page=quiz]) .wrap.pad{
+    --side:clamp(20px,6.6vw,40px);
+    --foot:calc(clamp(16px,3.8svh,36px) + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;max-width:580px;min-height:100vh;min-height:100dvh;
+    padding:env(safe-area-inset-top) max(var(--side),env(safe-area-inset-right)) var(--foot) max(var(--side),env(safe-area-inset-left));
+  }
+  :is([data-page=study],[data-page=quiz]) .study-bar{gap:12px;padding:10px 0;margin:0 -10px}
+  .compact-mode{display:block;color:var(--sub);font-size:13px;white-space:nowrap}
+  .compact-menu,.study-bar .leave{display:grid;place-items:center;min-width:44px;height:44px;color:var(--ink2)}
+  .leave .ico{margin:0;width:22px}
+  .compact-menu .ico{stroke-width:3.5}
+  .study-bar .pbar{height:4px}
+  .study-bar .tiny{white-space:nowrap}
+  [data-page=study] .kbd-hint,[data-page=study] .rate kbd{display:none}
+  [data-page=study]:has(.toast:not([hidden])) .study-bar :is(.compact-mode,.pbar,.tiny){visibility:hidden}
+  [data-page=study] .toast{
+    position:absolute;top:calc(6px + env(safe-area-inset-top));min-height:52px;max-width:min(420px,calc(100% - 2 * max(62px,env(safe-area-inset-left),env(safe-area-inset-right))));
+    font-size:12px;line-height:1.45;padding:2px 4px;box-shadow:none;background:var(--bg);
+    color:var(--ink2);animation:none;border-radius:8px;flex-wrap:nowrap;
+  }
+  [data-page=study] .toast .undo{margin:0;padding:0 6px;min-width:44px;min-height:44px;
+    font-size:13px;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  [data-page=study].modal-open .toast{display:none}
+  [data-page=study] .wrap.recall{padding-bottom:0}
+  [data-page=study] .flash,:is([data-page=study],[data-page=quiz]) .q-card{
+    border:0;box-shadow:none;background:none;border-radius:0;overflow:visible;
+    padding:0;min-height:0;flex:1;justify-content:flex-start;
+  }
+  [data-page=study] .flash,.q-card{container-type:inline-size}
+  [data-page=study] .fw,:is([data-page=study],[data-page=quiz]) .q-word{font-size:clamp(24px,var(--word-size,12cqi),44px);line-height:1.16;
+    margin:clamp(20px,6svh,68px) 0 0;word-break:normal;overflow-wrap:anywhere}
+  [data-page=study] .fp{margin:14px 0 0;gap:12px;max-width:100%}
+  .flash .ptag,.q-card .ptag{background:none;color:var(--sub);font:italic 16px Georgia,serif;padding:0}
+  .flash .ipa,.q-card .ipa{font-size:15px;letter-spacing:0}
+  [data-page=study] .flash:has(#hint:not([hidden])) .fw{margin-top:auto;padding-top:24px}
+  [data-page=study] .flash:has(#hint:not([hidden])) .fp{margin-bottom:auto;padding-bottom:8svh}
+  [data-page=study] .hint{width:100%;justify-content:center;min-height:54px;color:white;background:var(--solid);font-size:16px;
+    border-radius:14px;gap:10px;margin:24px 0 var(--foot)}
+  [data-page=study] .hint:active{transform:scale(.99)}
+  [data-page=study] .fm{margin:clamp(24px,5svh,52px) 0 32px;padding:12px 0 0}
+  [data-page=study] .fm .pos{font-size:17px;line-height:1.65;font-weight:500;color:var(--ink);text-wrap:pretty}
+  [data-page=study] .fm .ex{border:none;padding:0;font-size:16px;line-height:1.7;font-style:normal;color:var(--ink2);text-wrap:pretty}
+  [data-page=study] .rate{position:sticky;bottom:0;margin:0;gap:10px;padding:16px 0 var(--foot)}
+  [data-page=study] .rate-btn{justify-content:center;min-height:54px;padding:8px 2px;font-size:15px;
+    font-weight:600;background:var(--card);border:1px solid var(--line2);color:var(--ink2)}
+  [data-page=study] .rate-btn.bad{color:var(--bad)}
+  [data-page=study] .rate-btn.ok{background:var(--solid);border-color:transparent;color:white}
+  :is([data-page=study],[data-page=quiz]) .q-card{flex:0 0 auto;gap:0;padding:clamp(18px,5svh,48px) 0}
+  :is([data-page=study],[data-page=quiz]) .q-ask{order:-1;margin:0 0 20px;color:var(--sub)}
+  .q-card>*{max-width:100%}
+  :is([data-page=study],[data-page=quiz]) .opts{gap:12px;margin:0}
+  :is([data-page=study],[data-page=quiz]) .opt{padding:16px 18px;line-height:1.55;border-radius:12px}
+  [data-page=study] .opts:has(+ .qfb),[data-page=study] .q-card:has(~ .qfb){display:none}
+  [data-page=study] .qfb{margin-top:4svh;padding:0;border:0;background:none;display:flex;flex-direction:column;flex:1}
+  .qfb .picked{display:block;color:var(--sub);font-size:14px;margin-top:8px}
+  .qfb-w{font:600 30px Georgia,serif;margin:20px 0 8px}
+  .qfb-m,.qfb .ex{font-size:16px;line-height:1.65;color:var(--ink2);margin-bottom:24px}
+  .qfb .btn{margin-top:auto}
+  [data-page=study] .q-spell{margin:0}
+  [data-page=study] .q-spell:has(+ .qfb) .spell-hint{display:none}
+  .q-spell .spell-given{margin-top:24px}
+  [data-page=quiz] [data-act=next]{position:sticky;bottom:16px;flex:none}
 }
-@media(max-width:360px){
-  [data-page=study] .wrap.pad,[data-page=quiz] .wrap.pad{padding-inline:16px}
-  [data-page=study] .flash{padding-inline:20px}
-  [data-page=study] .rate{gap:7px}
-  [data-page=study] .tool{padding-inline:6px}
+@media(min-width:761px) and (max-width:1000px) and (max-height:500px) and (pointer:coarse){
+  [data-page=study] .rate{position:sticky;bottom:0;background:var(--bg)}
 }
 </style>
 </head>
@@ -12233,6 +12292,8 @@ function renderHome(){
 }
 
 const paths = {
+  back:'M20 12H4m7-7-7 7 7 7',
+  dots:'M5 12h.1M12 12h.1M19 12h.1',
   home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
   book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
   more:'M4 4v16M8 4v16M12 4v16M16 5l5 14',
@@ -12445,15 +12506,61 @@ function spellHint(word){
   for(let i = 1; i < s.length; i++) out += (s.charAt(i) === ' ' ? ' ' : ' _');
   return '<span class="ipa">' + esc(out) + '</span><span class="spell-n">' + s.length + ' 个字符</span>';
 }
+// 用相对宽度给长单词留空间，旋转屏幕后仍按可用宽度排版。
+const wordMeasure = document.createElement('canvas').getContext('2d');
+function wordSize(word){
+  if(!wordMeasure || word.length < 9) return '';
+  wordMeasure.font = 'bold 100px Georgia, serif';
+  const width = wordMeasure.measureText(word).width;
+  return 'style="--word-size:' + Math.min(12, 9700 / width).toFixed(2) + 'cqi"';
+}
+function lessonBar(label, index, total){
+  const act = CUR === 'quiz' ? 'home' : 'exit';
+  return `<div class="study-bar">
+    <button class="link leave" data-act="${act}" aria-label="退出">${icon('back')}<span>退出</span></button>
+    <span class="compact-mode">${label}</span>
+    <div class="pbar"><i style="width:${(index / total * 100).toFixed(1)}%"></i></div>
+    <span class="tiny" aria-label="第 ${index+1} 项，共 ${total} 项">${index+1} / ${total}</span>
+    <button class="compact-menu" data-act="lessonMenu" aria-label="更多操作" aria-haspopup="dialog">${icon('dots')}</button>
+  </div>`;
+}
+function wordTools(w){
+  const oxUrl = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + encodeURIComponent(w.w);
+  return `<div class="card-tools">
+    <button class="tool" data-act="markKnown" title="标熟后不再学习和复习">${icon('check')} 标熟</button>
+    ${wrongHas(w.w) ? '<span class="tool on">已在错词库</span>'
+        : '<button class="tool" data-act="addWrong">＋ 加入错词库</button>'}
+    <a class="tool" href="${oxUrl}" target="_blank" rel="noopener noreferrer">牛津词典 ↗</a>
+  </div>`;
+}
+function wordMeta(w){
+  const stars = w.c ? '★'.repeat(w.c) + '☆'.repeat(Math.max(0, 5 - w.c)) : '';
+  const tags = (w.tags || []).map(t => META[t] ? META[t].en : t).join(' · ');
+  if(!stars && !w.ox && !tags) return '';
+  return `<div class="wmeta">
+    ${stars ? `<span class="stars" aria-label="柯林斯 ${w.c} 星">${stars}</span>` : ''}
+    ${w.ox ? '<span class="badge ox">牛津 3000</span>' : ''}
+    ${tags ? `<span class="badge">${esc(tags)}</span>` : ''}
+  </div>`;
+}
+function lessonMenu(){
+  const item = CUR === 'study' && sess?.queue[sess.i];
+  const details = item && (item.qtype === 'flash' || item.qanswered || item.qtype === 'w2m');
+  openModal(`<div class="lesson-menu">
+    <h3>${details ? esc(item.w.w) : esc(META[S.deck].name)}</h3>
+    ${details ? wordMeta(item.w) : ''}
+    ${item ? wordTools(item.w) : ''}
+    <button class="tool" data-act="settings">${icon('settings')} 学习设置</button>
+    <button class="tool" data-act="account">${icon('account')} 账号</button>
+    <button class="btn ghost wide" data-act="close">返回练习</button>
+  </div>`);
+}
 function renderQuestion(item){
   const w = item.w;
-  const pct = (sess.i / sess.queue.length) * 100;
-  const oxUrl = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + encodeURIComponent(w.w);
-  const inWrong = wrongHas(w.w);
   if(!item.qopts) item.qopts = qOptions(item);
   const isSpell = item.qtype === 'spell';
   const prompt = item.qtype === 'w2m'
-    ? '<div class="q-word">' + esc(w.w) + '</div>' +
+    ? '<div class="q-word" ' + wordSize(w.w) + '>' + esc(w.w) + '</div>' +
       '<div class="fp">' + (w.pos ? '<span class="ptag">' + esc(w.pos) + '</span>' : '') +
       (w.ph ? '<span class="ipa">' + esc(w.ph) + '</span>' : '') +
       '<button class="spk" data-act="speak" aria-label="朗读单词">' + icon('sound') + '</button></div>' +
@@ -12484,9 +12591,11 @@ function renderQuestion(item){
     }).join('') + '</div>';
   }
 
+  const picked = item.qopts[item.qpick];
   const fb = item.qanswered
     ? '<div class="qfb ' + (item.qcorrect ? 'ok' : 'bad') + '">' +
         '<b>' + (item.qcorrect ? '答对了' : '答错了，这个词要重新学') + '</b>' +
+        (!item.qcorrect && picked ? '<span class="compact-mode picked">你选了 ' + esc(item.qtype === 'w2m' ? picked.m : picked.w) + '</span>' : '') +
         '<div class="qfb-w">' + esc(w.w) + (w.ph ? ' <span class="ipa">' + esc(w.ph) + '</span>' : '') + '</div>' +
         '<div class="qfb-m">' + esc(w.m) + '</div>' +
         (w.ex ? '<div class="ex">' + esc(w.ex) + '</div>' : '') +
@@ -12495,20 +12604,14 @@ function renderQuestion(item){
     : '';
 
   $('#main').innerHTML = '<div class="wrap pad">' +
-    '<div class="study-bar"><button class="link" data-act="exit">← 退出</button>' +
-      '<div class="pbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
-      '<span class="tiny">' + (sess.i + 1) + '/' + sess.queue.length + '</span></div>' +
+    lessonBar(isSpell ? '拼写' : '巩固', sess.i, sess.queue.length) +
     '<div class="q-card">' + prompt + '</div>' +
     body + fb +
-    '<div class="card-tools">' +
-      '<button class="tool" data-act="markKnown">' + icon("check") + ' 标熟</button>' +
-      (inWrong ? '<span class="tool on">已在错词库</span>'
-               : '<button class="tool" data-act="addWrong">＋ 加入错词库</button>') +
-      '<a class="tool" href="' + oxUrl + '" target="_blank" rel="noopener noreferrer">牛津词典 ↗</a>' +
-    '</div>' +
+    wordTools(w) +
     '<p class="kbd-hint">' + (isSpell ? '输入后回车提交' : '按 1–4 选择') + '</p></div>';
 
-  if(item.qtype === 'w2m' && S.settings.autoSpeak) speak(w.w);
+  if(item.qanswered && !$('.q-card').getClientRects().length) window.scrollTo(0,0);
+  if(item.qtype === 'w2m' && S.settings.autoSpeak && !item.qanswered) speak(w.w);
 }
 
 function pickOption(i){
@@ -12547,49 +12650,28 @@ function renderCard(){
   const w = item.w;
   if(!item.qtype) item.qtype = pickQType(item);
   if(item.qtype !== 'flash'){ renderQuestion(item); return; }
-  const pct = (sess.i / sess.queue.length) * 100;
-  const oxUrl = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + encodeURIComponent(w.w);
-  const inWrong = wrongHas(w.w);
-  const stars = w.c ? '★'.repeat(w.c) + '☆'.repeat(Math.max(0, 5 - w.c)) : '';
-  const tagNames = (w.tags || []).map(t => META[t] ? META[t].en : t).join(' · ');
-  const meta = (stars || w.ox || tagNames)
-    ? `<div class="wmeta">
-        ${stars ? `<span class="stars" title="柯林斯 ${w.c} 星">${stars}</span>` : ''}
-        ${w.ox ? '<span class="badge ox">牛津 3000</span>' : ''}
-        ${tagNames ? `<span class="badge">${esc(tagNames)}</span>` : ''}
-      </div>` : '';
-
   const ph = `<div class="fp">
       ${w.pos ? `<span class="ptag">${esc(w.pos)}</span>` : ''}
       ${w.ph ? `<span class="ipa">${esc(w.ph)}</span>` : ''}
       <button class="spk" data-act="speak" aria-label="朗读单词">${icon("sound")}</button>
     </div>`;
 
-  $('#main').innerHTML = `<div class="wrap pad">
-    <div class="study-bar">
-      <button class="link" data-act="exit">← 退出</button>
-      <div class="pbar"><i style="width:${pct.toFixed(1)}%"></i></div>
-      <span class="tiny">${sess.i + 1}/${sess.queue.length}</span>
-    </div>
+  $('#main').innerHTML = `<div class="wrap pad recall">
+    ${lessonBar(item.isNew ? '新词' : '巩固',sess.i,sess.queue.length)}
     <div class="flash">
       <div class="study-label"><span>${item.isNew ? '新词学习' : '巩固练习'}</span></div>
-      <div class="fw">${esc(w.w)}</div>
+      <h1 class="fw" lang="en" ${wordSize(w.w)}>${esc(w.w)}</h1>
       ${ph}
-      ${meta}
-      <button class="hint" id="hint" data-act="reveal">查看英文释义 ${icon("down")}</button>
+      ${wordMeta(w)}
+      <button class="hint" id="hint" data-act="reveal" aria-controls="fm">查看释义 ${icon("down")}</button>
       <div class="fm" id="fm" hidden>
-        <span class="meaning-label">英文释义</span>
-        <div class="pos">${esc(w.m)}<button class="spk xs" data-act="speakDef" aria-label="朗读释义">${icon("sound")}</button></div>
-        ${w.ex ? `<div class="ex">${esc(w.ex)}<button class="spk xs" data-act="speakEx" aria-label="朗读例句">${icon("sound")}</button></div>` : ''}
+        <div class="meaning-label">释义<button class="spk xs" data-act="speakDef" aria-label="朗读释义">${icon("sound")}</button></div>
+        <div class="pos" lang="en">${esc(w.m)}</div>
+        ${w.ex ? `<div class="meaning-label">例句<button class="spk xs" data-act="speakEx" aria-label="朗读例句">${icon("sound")}</button></div>
+          <div class="ex" lang="en">${esc(w.ex)}</div>` : ''}
       </div>
     </div>
-    <div class="card-tools">
-      <button class="tool" data-act="markKnown" title="标熟后不再学习和复习">${icon("check")} 标熟</button>
-      ${inWrong
-        ? '<span class="tool on">已在错词库</span>'
-        : '<button class="tool" data-act="addWrong">＋ 加入错词库</button>'}
-      <a class="tool" href="${oxUrl}" target="_blank" rel="noopener noreferrer" title="在牛津在线词典里查看">牛津词典 ↗</a>
-    </div>
+    ${wordTools(w)}
     <div class="rate" id="rateRow" hidden>
       <button class="rate-btn bad" data-act="grade" data-g="0">不认识<kbd>1</kbd></button>
       <button class="rate-btn warn" data-act="grade" data-g="1">有点模糊<kbd>2</kbd></button>
@@ -12607,7 +12689,7 @@ function reveal(){
   fm.hidden = false;
   if(rate) rate.hidden = false;
   if(hint) hint.hidden = true;
-  if(rate && CUR === 'study') rate.scrollIntoView({block:'nearest'});
+  if(rate && CUR === 'study' && !$('.compact-menu').getClientRects().length) rate.scrollIntoView({block:'nearest'});
 }
 
 /* 学习状态机
@@ -12876,15 +12958,11 @@ function renderQuiz(){
   quiz.correct = correct;
 
   const prompt = item.dir === 'w2m'
-    ? `<div class="q-word">${esc(item.w.w)}</div>${(item.w.pos || item.w.ph) ? `<div class="fp">${item.w.pos ? `<span class="ptag">${esc(item.w.pos)}</span>` : ''}${item.w.ph ? esc(item.w.ph) : ''}</div>` : ''}<div class="q-ask">选出正确的释义</div>`
+    ? `<div class="q-word" ${wordSize(item.w.w)}>${esc(item.w.w)}</div>${(item.w.pos || item.w.ph) ? `<div class="fp">${item.w.pos ? `<span class="ptag">${esc(item.w.pos)}</span>` : ''}${item.w.ph ? esc(item.w.ph) : ''}</div>` : ''}<div class="q-ask">选出正确的释义</div>`
     : `<div class="q-mean">${esc(item.w.m)}</div><div class="q-ask">哪个词是这个意思?</div>`;
 
   $('#main').innerHTML = `<div class="wrap pad">
-    <div class="study-bar">
-      <button class="link" data-act="home">← 退出</button>
-      <div class="pbar"><i style="width:${(quiz.i / quiz.items.length * 100).toFixed(1)}%"></i></div>
-      <span class="tiny">${quiz.i + 1}/${quiz.items.length}</span>
-    </div>
+    ${lessonBar('测验',quiz.i,quiz.items.length)}
     <div class="q-card">${prompt}</div>
     <div class="opts">
       ${opts.map((o, idx) => {
@@ -14043,6 +14121,7 @@ document.addEventListener('click', function(e){
     case 'speakEx':
       if(sess && sess.i < sess.queue.length) speak(sess.queue[sess.i].w.ex, 0.88);
       break;
+    case 'lessonMenu': lessonMenu(); break;
     case 'reveal': reveal(); break;
     case 'grade': grade(parseInt(el.dataset.g, 10)); break;
     case 'qopt': pickOption(parseInt(el.dataset.i, 10)); break;
@@ -14067,11 +14146,13 @@ document.addEventListener('click', function(e){
     case 'known': show('known'); break;
     case 'markKnown': {
       if(!sess || sess.i >= sess.queue.length) return;
+      closeModal();
       const it = sess.queue[sess.i];
       if(addKnown(it.w, S.deck)){
         toast('已标熟，不再学习和复习');
         sess.i++;
         save();
+        window.scrollTo(0,0);
         renderCard();
       }else{
         toast('这个词已经标熟了');
@@ -14184,13 +14265,17 @@ document.addEventListener('click', function(e){
     }
     case 'addWrong': {
       if(!sess || sess.i >= sess.queue.length) return;
+      closeModal();
       const added = addWrong(sess.queue[sess.i].w);
       toast(added ? '已加入错词库' : '已经在错词库里了');
       if(added){
         // 就地改状态，不重渲染，免得把已经翻开的释义又盖上
-        el.textContent = '已在错词库';
-        el.classList.add('on');
-        el.removeAttribute('data-act');
+        $$('[data-act=addWrong]').forEach(btn => {
+          btn.textContent = '已在错词库';
+          btn.classList.add('on');
+          btn.disabled = true;
+          btn.removeAttribute('data-act');
+        });
       }
       break;
     }
@@ -14216,6 +14301,7 @@ document.addEventListener('click', function(e){
     case 'next':
       if(!quiz) return;
       quiz.i++; quiz.picked = null; quiz.opts = null;
+      window.scrollTo(0,0);
       renderQuiz();
       break;
     case 'resetDeck': {
