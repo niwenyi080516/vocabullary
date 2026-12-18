@@ -797,12 +797,16 @@ body{isolation:isolate}
 [data-page=study] .fp{margin-top:8px}
 [data-page=study] .flash:has(.hint:not([hidden])) .spk{background:var(--panel)}
 [data-page=study] .hint{box-shadow:0 4px 14px #00344425}
+[data-page=study] .answer-next{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--panel);color:var(--ink2)}
+[data-page=study] .answer-next .btn{min-height:46px;padding:0 20px;white-space:nowrap}
+[data-page=study] .answer-next .ico{width:17px}
 .study-bar .pbar{background:color-mix(in srgb,var(--ink) 16%,transparent)}
 .lesson-fill{transform-origin:left;transform:scaleX(var(--to))}
 :is([data-page=home],[data-page=more]) #main{touch-action:pan-y pinch-zoom}
 @media(max-width:760px),(max-width:1000px) and (max-height:500px) and (pointer:coarse){
   [data-page=study] .fw{margin-top:clamp(18px,8svh,98px)}
-  [data-page=study] .hint{margin-top:auto}
+  [data-page=study] .rate{margin-top:auto}
+  [data-page=study] .answer-next{margin-top:auto;margin-bottom:12px}
   [data-page=study] .fp{margin-bottom:18px}
   [data-page=study] .fm{margin-top:10px;margin-bottom:16px}
   [data-page=study] .rate{gap:8px}
@@ -839,7 +843,7 @@ body button:active,.plan button:active,#sections button:active,[data-page=study]
   .spotlight,.plan{animation:settle .32s cubic-bezier(.2,.7,.2,1) backwards}
   .plan{animation-delay:45ms}
   .lesson-fill{animation:fillLesson .22s ease-out}
-  .recall :is(.fw,.fp,.wmeta),.question-in :is(.opts,.q-card,.q-spell){animation:advance .19s cubic-bezier(.2,.75,.2,1)}
+  .recall .flash,.question-in :is(.opts,.q-card,.q-spell){animation:advance .22s cubic-bezier(.2,.75,.2,1)}
   .recall .rate,.recall .hint,.qfb,.done{animation:settle .19s ease-out}
   .task .ico{transition:transform .15s}
 }
@@ -12858,8 +12862,7 @@ function renderCard(){
       <h1 class="fw" lang="en" ${wordSize(w.w)}>${esc(w.w)}</h1>
       ${ph}
       ${wordMeta(w)}
-      <button class="hint" id="hint" data-act="reveal" aria-controls="fm">查看释义 ${icon("down")}</button>
-      <div class="fm" id="fm" hidden>
+      <div class="fm" id="fm" ${item.pendingGrade == null ? 'hidden' : ''}>
         <div class="meaning-label">释义<button class="spk xs" data-act="speakDef" aria-label="朗读释义">${icon("sound")}</button></div>
         <div class="pos" lang="en">${esc(w.m)}</div>
         ${w.ex ? `<div class="meaning-label">例句<button class="spk xs" data-act="speakEx" aria-label="朗读例句">${icon("sound")}</button></div>
@@ -12867,12 +12870,12 @@ function renderCard(){
       </div>
     </div>
     ${wordTools(w)}
-    <div class="rate" id="rateRow" hidden>
-      <button class="rate-btn bad" data-act="grade" data-g="0">不认识<kbd>1</kbd></button>
-      <button class="rate-btn warn" data-act="grade" data-g="1">有点模糊<kbd>2</kbd></button>
-      <button class="rate-btn ok" data-act="grade" data-g="2">认识<kbd>3</kbd></button>
-    </div>
-    <p class="kbd-hint">空格 显示释义 · 1 / 2 / 3 评分 · 错满 3 次自动进错词库</p>
+    ${item.pendingGrade == null ? `<div class="rate" id="rateRow">
+      <button class="rate-btn bad" data-act="chooseGrade" data-g="0">不认识<kbd>1</kbd></button>
+      <button class="rate-btn warn" data-act="chooseGrade" data-g="1">有点模糊<kbd>2</kbd></button>
+      <button class="rate-btn ok" data-act="chooseGrade" data-g="2">认识<kbd>3</kbd></button>
+    </div>` : `<div class="answer-next"><span>${item.pendingGrade === 0 ? '先记住这个词' : '看看例句，加深印象'}</span><button class="btn primary" data-act="confirmGrade">继续 ${icon('arrow')}</button></div>`}
+    <p class="kbd-hint">先凭记忆作答 · 错满 3 次自动进错词库</p>
   </div>`;
 
   if(S.settings.autoSpeak) speak(w.w);
@@ -14307,10 +14310,7 @@ document.addEventListener('visibilitychange', function(){
 
 document.addEventListener('click', function(e){
   const el = e.target.closest('[data-act]');
-  if(!el){
-    if(e.target.closest('.flash') && !window.getSelection()?.toString()) reveal();
-    return;
-  }
+  if(!el) return;
   const act = el.dataset.act;
   switch(act){
     case 'dailySound':
@@ -14331,6 +14331,18 @@ document.addEventListener('click', function(e){
       break;
     case 'lessonMenu': lessonMenu(); break;
     case 'reveal': reveal(); break;
+    case 'chooseGrade': {
+      if(!sess || !sess.queue[sess.i]) break;
+      const g = parseInt(el.dataset.g, 10);
+      if(g === 2) grade(g);
+      else { sess.queue[sess.i].pendingGrade = g; renderCard(); }
+      break;
+    }
+    case 'confirmGrade': {
+      const item = sess && sess.queue[sess.i];
+      if(item && item.pendingGrade != null){ const g = item.pendingGrade; delete item.pendingGrade; grade(g); }
+      break;
+    }
     case 'grade': grade(parseInt(el.dataset.g, 10)); break;
     case 'qopt': pickOption(parseInt(el.dataset.i, 10)); break;
     case 'qsubmit': submitSpell(); break;
@@ -14658,10 +14670,12 @@ document.addEventListener('keydown', function(e){
         return;
       }
     }
-    if(e.code === 'Space' && !isQ){ e.preventDefault(); reveal(); }
-    else if(e.key === '1' || e.key === '2' || e.key === '3'){
-      const row = $('#rateRow');           // 学完一轮后 #rateRow 已不存在，不能直接取 .hidden
-      if(row && !row.hidden) grade(parseInt(e.key, 10) - 1);
+    if(!isQ && cur.pendingGrade != null && e.key === 'Enter'){
+      e.preventDefault();
+      document.querySelector('[data-act=confirmGrade]')?.click();
+    }else if(!isQ && e.key >= '1' && e.key <= '3'){
+      const item = sess.queue[sess.i];
+      if(item.pendingGrade == null) document.querySelector('[data-act=chooseGrade][data-g="' + (parseInt(e.key,10)-1) + '"]')?.click();
     }
     else if(e.key === 'Escape'){ sess = null; show('home'); }
   }
